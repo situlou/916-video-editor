@@ -1,0 +1,4 @@
+{ "type": "object", "required": ["version", "duration", "segments", "items", "inactive"], "properties": { "version": { "type": "integer" }, "duration": { "type": "number", "minimum": 0.03 },
+  "segments": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["source", "start", "end", "speed", "finalStart", "finalEnd"] } },
+  "items": { "type": "array", "items": { "type": "object", "required": ["id", "command", "effectVersion", "kind", "owner", "start", "end"] } },
+  "inactive": { "type": "array", "items": { "type": "object", "required": ["id", "command", "reason"] } } } }

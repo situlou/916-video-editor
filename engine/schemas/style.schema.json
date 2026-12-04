@@ -1,0 +1,3 @@
+{ "type": "object", "additionalProperties": false, "required": ["version", "name", "whole", "moments", "guide"],
+  "properties": { "version": { "type": "integer" }, "name": { "type": "string", "pattern": "^[a-z]+$" },
+    "whole": { "type": "object" }, "moments": { "type": "object" }, "guide": { "type": "string", "minLength": 1 } } }
