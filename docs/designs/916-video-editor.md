@@ -198,7 +198,7 @@ Claude writes SVG only for `/916-object`. Infographics use fixed templates with 
 | `/916-zoom` | Amount, speed, and return | `zoom-in`, `zoom-suave` |
 | `/916-slow-motion` | Speed 0.2 to 0.9; slow or silent audio | `camara-lenta` |
 | `/916-look` | Warm, cold, film, black and white, vintage, or vivid; grain | `look`, `grano` |
-| `/916-logo` | Corner or full screen; start, end, or a given time | `logo-sting` |
+| `/916-logo` | 9 named spots, any point (`{ x, y }`, kept on screen), or full screen; size; start, end, or a given time | `logo-sting` |
 | `/916-behind-letter` | Shows the words said at that time behind the person | New, using a cutout |
 | `/916-color-pop` | The person stays in color; the background turns black and white, with soft start and end | `color-pop` |
 | `/916-background` | The person on a new background: brand color, another color, photo, or video. The cutout edge is pulled in so the old background does not show | `cambiar-fondo` |

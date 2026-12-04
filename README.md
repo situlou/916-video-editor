@@ -43,7 +43,7 @@ When the video is done, `clean` removes the cache and previews. It keeps the rec
 | `/916-sound` | v1 | A short sound: appear, whoosh, hit, notice, key, mystery, stamp | `sound`, `volume` |
 | `/916-zoom` | v1 | Moves the camera closer, then back | `amount`, `speed`, `center` |
 | `/916-look` | v1 | Changes the color: warm, cold, film, black and white, vintage, vivid | `look`, `strength`, `grain`, `vignette` |
-| `/916-logo` | v1 | Shows the logo (or the brand name) in a corner or full screen | `position`, `when`, `duration` |
+| `/916-logo` | v1 | Shows the logo (or the brand name) anywhere: 9 spots, any point, or full screen | `position`, `size`, `when`, `duration` |
 | `/916-infographic` | v1 | Animated graphics with the person's data: counter, list, comparison, bar, cards, chat, bubble. Never invents data | `template`, `data`, `revealWordIds` |
 | `/916-object` | v1 | A drawn object in brand colors, centered or on the person's open hand | `name`, `position`, `size` |
 | `/916-slow-motion` | v1 | Slows a moment down | `speed`, `audio` |
@@ -83,7 +83,7 @@ A new version reaches people through the marketplace when they update the plugin
 
 | Version | Date | Changes |
 |---|---|---|
-| 0.2.0 | 2026-12-04 | Now a Claude Code plugin with its own marketplace. `setup.ps1` prepares the Python parts and models the first time, with the person's OK; `install.ps1` is gone. The price tag grows to fit long prices and the price never leaves it; long prices finish rolling on their real digits |
+| 0.2.0 | 2026-12-04 | Now a Claude Code plugin with its own marketplace. `setup.ps1` prepares the Python parts and models the first time, with the person's OK; `install.ps1` is gone. The price tag grows to fit long prices and the price never leaves it; long prices finish rolling on their real digits. The logo can go in 9 spots, any point, or full screen, with a size |
 | 0.1.0 | 2026-12-04 | First version. 16 effects and 5 styles. Clean, sales, mystery, and vintage styles at version 2: silence cut in all; sales with central zooms, behind-letter, objects, and price tags; mystery with color pop, mystery sound, and slow motion; vintage with collage halftone. Automatic cache cleaning, a `clean` command, and lighter final videos |
 
 When you change the version, add a line here.

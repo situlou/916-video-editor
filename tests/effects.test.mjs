@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { isolate, sample, root } from './helpers.mjs';
 const dir = isolate();
@@ -110,4 +111,34 @@ test('looks really change the picture, and strength mixes it', async () => {
   assert.ok(bw < 1, `black and white saturation ${bw}`);
   assert.ok(half > bw + 5 && half < none - 5, `half ${half}`);
   assert.ok(vivid > none, `vivid ${vivid} vs ${none}`);
+});
+
+test('the logo goes where the person asks: 9 spots, full screen, or any point', async () => {
+  const logo = await import('../plugins/916-video-editor/engine/effects/logo/v1.mjs');
+  const { spawnSync } = await import('node:child_process');
+  const ctx = { anchor: null, project: { brand: { name: 'Óptica' }, sources: [{ id: 's1', duration: 5 }] } };
+  for (const p of logo.PLACES) assert.equal(logo.validate({ position: p }, ctx).position, p);
+  assert.deepEqual(logo.validate({ position: { x: 0.25, y: 0.75 } }, ctx).position, { x: 0.25, y: 0.75 });
+  for (const bad of ['middle-top', { x: 2, y: 0.5 }, { x: 0.5 }, { x: 0.5, y: 0.5, z: 1 }]) assert.throws(() => logo.validate({ position: bad }, ctx), { code: 'BAD_OPTION' });
+  assert.throws(() => logo.validate({ size: 20 }, ctx), { code: 'BAD_OPTION' });
+  // Old corners keep their first placement.
+  assert.deepEqual(logo.spot('top-right'), { x: 'W-w-60', y: '220' });
+  assert.deepEqual(logo.spot('bottom-left'), { x: '60', y: 'H-h-420' });
+  // Drawn: a 100 px red square lands with its center where asked, and stays on screen at the edges.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'logo-')), png = path.join(dir, 'logo.png');
+  spawnSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'color=c=red:s=100x100', '-frames:v', '1', png]);
+  const pixel = (position, x, y) => {
+    const item = { id: 'i-logo', start: 0, end: 1, options: { ...logo.validate({ position, when: 'start', size: 100 }, ctx), duration: 1 } };
+    const r = logo.render(item, { plan: { duration: 1 }, brand: { logo: png }, workDir: dir });
+    const graph = r.video('[0:v]', '[v]', ['[1:v]']) + `;[v]crop=2:2:${x}:${y}`;
+    const out = spawnSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=1080x1920:r=30:d=1', ...r.inputs[0], '-filter_complex', graph, '-ss', '0.5', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']).stdout;
+    return out[0] > 200 && out[1] < 60;
+  };
+  try {
+    assert.ok(pixel({ x: 0.25, y: 0.75 }, 270, 1440), 'free point');
+    assert.ok(pixel('bottom', 540, 1920 - 420 - 50), 'bottom center');
+    assert.ok(pixel('left', 110, 960), 'middle left');
+    assert.ok(pixel({ x: 1, y: 0 }, 1030, 50), 'a point at the edge keeps the logo on screen');
+    assert.ok(!pixel('top-right', 540, 960), 'nothing in the middle for a corner');
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
