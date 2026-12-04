@@ -43,3 +43,7 @@ Clean: karaoke captions only. Mystery: karaoke captions, color pop on the whole 
 ## Second setup (author's request, same day)
 
 Silence cut in all four styles; slow motion back in mystery; quick central zooms in sales. Vintage now uses the new collage-halftone effect: the plain-color background showed a poor cutout. Collage on the author's dark video first printed almost black; the light is now stretched before the halftone. Results: clean 16.7 s, sales 16.0 s, mystery 17.9 s, vintage 16.7 s. Collage preview took 39 s for the whole video.
+
+## Price tag fix (author's test)
+
+The author saw the price leave the tag. Text width was estimated as for a normal font, but the price uses a heavy font and grows 8% when it lands. The tag now uses heavy-font widths, grows up to the screen width, and shrinks the price only past that. A drawn test checks that no pixel leaves the card for prices from `$99` to `$10.000.000,00`. Drawing it also showed that long prices never stopped rolling on their last digits; fixed.

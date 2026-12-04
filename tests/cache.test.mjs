@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { trim, clean } from '../engine/lib/cache.mjs';
+import { trim, clean } from '../plugins/916-video-editor/engine/lib/cache.mjs';
 
 const project = () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cache-'));

@@ -4,16 +4,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { isolate, sample, root } from './helpers.mjs';
 const dir = isolate();
-process.env.VIDEO916_EFFECTS = path.join(root, 'engine/effects');
+process.env.VIDEO916_EFFECTS = path.join(root, 'plugins/916-video-editor/engine/effects');
 fs.writeFileSync(path.join(dir, 'words.json'), JSON.stringify([{ id: 'w1', text: 'Hola', start: 0.3, end: 0.8, confidence: 0.9 }, { id: 'w2', text: 'precio', start: 1.2, end: 1.8, confidence: 0.9 }]));
 process.env.VIDEO916_FAKE_WORDS = path.join(dir, 'words.json');
-const project = await import('../engine/lib/project.mjs');
-const { add, undo, read, replay } = await import('../engine/lib/recipe.mjs');
-const { compile } = await import('../engine/lib/compile.mjs');
-const { preview } = await import('../engine/lib/preview.mjs');
-const styles = await import('../engine/lib/styles.mjs');
-const { setBrand } = await import('../engine/lib/brand.mjs');
-const { setConsent } = await import('../engine/lib/profile.mjs');
+const project = await import('../plugins/916-video-editor/engine/lib/project.mjs');
+const { add, undo, read, replay } = await import('../plugins/916-video-editor/engine/lib/recipe.mjs');
+const { compile } = await import('../plugins/916-video-editor/engine/lib/compile.mjs');
+const { preview } = await import('../plugins/916-video-editor/engine/lib/preview.mjs');
+const styles = await import('../plugins/916-video-editor/engine/lib/styles.mjs');
+const { setBrand } = await import('../plugins/916-video-editor/engine/lib/brand.mjs');
+const { setConsent } = await import('../plugins/916-video-editor/engine/lib/profile.mjs');
 setConsent(true);
 const anchor = (start, end) => ({ source: 's1', start, end });
 const now = (p) => replay(read(p).steps).map((i) => `${i.owner.startsWith('style:') ? i.owner.split('-')[0] : 'person'}:${i.command}`).sort();
@@ -24,7 +24,7 @@ test('every style file is valid and uses only existing effects', () => {
   assert.deepEqual(styles.list().sort(), ['clean', 'infographic', 'mystery', 'sales', 'vintage']);
   for (const name of styles.list()) {
     const s = styles.load(name);
-    for (const c of [...Object.keys(s.whole), ...Object.keys(s.moments)]) assert.ok(fs.existsSync(path.join(root, 'engine/effects', c, 'v1.mjs')), `${name}: ${c}`);
+    for (const c of [...Object.keys(s.whole), ...Object.keys(s.moments)]) assert.ok(fs.existsSync(path.join(root, 'plugins/916-video-editor/engine/effects', c, 'v1.mjs')), `${name}: ${c}`);
   }
   for (const n of ['clean', 'mystery', 'vintage', 'sales']) assert.ok('cut-silence' in styles.load(n).whole, `${n} cuts pauses`);
   assert.deepEqual(Object.keys(styles.load('mystery').whole), ['cut-silence', 'captions', 'color-pop']);
