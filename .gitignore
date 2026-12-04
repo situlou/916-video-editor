@@ -1,0 +1,15 @@
+# Test material never goes in the repository: videos, examples, samples, and their results.
+*.mp4
+*.mov
+prueba_*
+samples/
+916-projects/
+# Python and models: made by install.ps1 on each computer.
+__pycache__/
+.venv/
+*.tflite
+*.task
+# Working notes from the design process; the design itself is in docs/designs/.
+concepts_brief.md
+design_draft.md
+goldfish_report.md

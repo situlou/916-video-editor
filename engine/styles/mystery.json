@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "name": "mystery",
+  "whole": {
+    "cut-silence": {},
+    "captions": {
+      "mode": "karaoke"
+    },
+    "color-pop": {}
+  },
+  "moments": {
+    "sound": {
+      "perMinute": 3,
+      "options": {
+        "sound": "mystery",
+        "volume": 0.5
+      }
+    },
+    "slow-motion": {
+      "perMinute": 1,
+      "options": {
+        "speed": 0.5,
+        "audio": "slow"
+      }
+    }
+  },
+  "guide": "Slow and curious. Pauses are cut. The person stays in color while the background is black and white, for the whole video. Put the 'mystery' sound at the hook (first question) and just before a reveal. Slow down the reveal (1 to 2 seconds)."
+}

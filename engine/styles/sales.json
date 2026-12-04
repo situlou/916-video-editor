@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "name": "sales",
+  "whole": {
+    "cut-silence": {
+      "minimum": 0.5,
+      "margin": 0.08
+    },
+    "captions": {
+      "mode": "pop",
+      "maxWords": 2
+    }
+  },
+  "moments": {
+    "zoom": {
+      "perMinute": 4,
+      "options": {
+        "amount": 1.2,
+        "speed": 0.2,
+        "center": {
+          "x": 0.5,
+          "y": 0.4
+        }
+      }
+    },
+    "behind-letter": {
+      "perMinute": 3,
+      "options": {
+        "duration": 2
+      }
+    },
+    "object": {
+      "perMinute": 3,
+      "options": {
+        "duration": 2
+      }
+    },
+    "price-pop": {
+      "perMinute": 3,
+      "options": {
+        "duration": 3.5
+      }
+    }
+  },
+  "guide": "Fast and direct. Pauses are cut short. Quick central zooms on strong sentences (1 to 2 seconds). Put big words behind the person on the important words: the brand, the product, the promise (1 to 3 words each). Pop an object when a product is named. Put a price tag on every price the person says, exactly as said; if there is no price, ask for it, or send missing so the preview asks."
+}

@@ -1,0 +1,2 @@
+{ "type": "object", "required": ["version", "consent", "rules"], "properties": { "version": { "type": "integer" }, "consent": { "type": ["boolean", "null"] },
+  "rules": { "type": "array", "items": { "type": "object", "required": ["text", "savedAt"], "properties": { "text": { "type": "string", "minLength": 1 }, "savedAt": { "type": "string" } } } } } }

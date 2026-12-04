@@ -1,0 +1,3 @@
+{ "type": "object", "additionalProperties": false, "required": ["version", "name", "logo", "colors"],
+  "properties": { "version": { "type": "integer" }, "name": { "type": "string", "minLength": 1 }, "logo": { "type": ["string", "null"] },
+    "colors": { "type": "array", "minItems": 3, "items": { "type": "string", "pattern": "^#[0-9A-F]{6}$" } }, "font": { "type": ["string", "null"] } } }
