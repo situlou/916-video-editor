@@ -1,0 +1,7 @@
+# Repository owner must approve all changes
+* @situlou
+* @hannsitu
+
+# Protect the CODEOWNERS file itself
+/.github/CODEOWNERS @situlou
+/.github/CODEOWNERS @hannsitu
