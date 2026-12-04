@@ -1,0 +1,7 @@
+{ "version": 1, "name": "infographic",
+  "whole": { "cut-silence": {}, "captions": { "mode": "karaoke" } },
+  "moments": {
+    "infographic": { "perMinute": 4, "options": { "duration": 4 } },
+    "object": { "perMinute": 2, "options": { "duration": 2 } },
+    "sound": { "perMinute": 3, "options": { "sound": "appear", "volume": 0.35 } } },
+  "guide": "Explain with pictures. Put an infographic where the person says numbers, steps, lists, or comparisons, using only their data. Put an object when a thing is named. Add an 'appear' sound when a graphic shows. Leave at least 3 seconds between graphics. Never cover the face." }

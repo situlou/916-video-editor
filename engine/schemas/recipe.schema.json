@@ -1,0 +1,4 @@
+{ "type": "object", "required": ["version", "steps"], "properties": { "version": { "type": "integer" }, "steps": { "type": "array", "items": { "type": "object",
+  "required": ["id", "command", "effectVersion", "owner", "group", "options"], "properties": { "id": { "type": "string" }, "command": { "type": "string" }, "effectVersion": { "type": "integer" },
+  "owner": { "type": "string", "pattern": "^(person|style:.+)$" }, "group": { "type": "string" }, "options": { "type": ["object", "null"] },
+  "anchor": { "type": ["object", "null"] }, "replaces": { "type": ["string", "null"] }, "remove": { "type": "boolean" } } } } } }

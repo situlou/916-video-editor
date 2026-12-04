@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "name": "clean",
+  "whole": {
+    "cut-silence": {},
+    "captions": {
+      "mode": "karaoke"
+    }
+  },
+  "moments": {},
+  "guide": "Simple and clear: pauses cut and karaoke captions. Make 1 important word per sentence bigger. Nothing else unless the person asks."
+}
