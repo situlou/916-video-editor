@@ -5,22 +5,22 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { isolate, sample, root } from './helpers.mjs';
 const dir = isolate();
-process.env.VIDEO916_EFFECTS = path.join(root, 'engine/effects');
+process.env.VIDEO916_EFFECTS = path.join(root, 'plugins/916-video-editor/engine/effects');
 const words = [['Hola,', 0.3, 0.6], ['somos', 0.7, 1.0], ['Óptica', 1.05, 1.5], ['Grunning.', 1.55, 2.0], ['Bienvenido', 3.6, 4.2], ['amigo', 4.25, 4.6]]
   .map(([text, start, end], i) => ({ id: `w${i + 1}`, text, start, end, confidence: 0.9 }));
 fs.writeFileSync(path.join(dir, 'words.json'), JSON.stringify(words));
 process.env.VIDEO916_FAKE_WORDS = path.join(dir, 'words.json');
-const project = await import('../engine/lib/project.mjs');
-const { add, undo } = await import('../engine/lib/recipe.mjs');
-const { compile } = await import('../engine/lib/compile.mjs');
-const { preview } = await import('../engine/lib/preview.mjs');
-const { exportFinal } = await import('../engine/lib/export.mjs');
-const { setBrand } = await import('../engine/lib/brand.mjs');
-const { setConsent } = await import('../engine/lib/profile.mjs');
-const { pauses } = await import('../engine/lib/silence.mjs');
-const { groups, highlightColor } = await import('../engine/effects/captions/v1.mjs');
-const { applyLimits } = await import('../engine/lib/limits.mjs');
-const { probe } = await import('../engine/lib/sources.mjs');
+const project = await import('../plugins/916-video-editor/engine/lib/project.mjs');
+const { add, undo } = await import('../plugins/916-video-editor/engine/lib/recipe.mjs');
+const { compile } = await import('../plugins/916-video-editor/engine/lib/compile.mjs');
+const { preview } = await import('../plugins/916-video-editor/engine/lib/preview.mjs');
+const { exportFinal } = await import('../plugins/916-video-editor/engine/lib/export.mjs');
+const { setBrand } = await import('../plugins/916-video-editor/engine/lib/brand.mjs');
+const { setConsent } = await import('../plugins/916-video-editor/engine/lib/profile.mjs');
+const { pauses } = await import('../plugins/916-video-editor/engine/lib/silence.mjs');
+const { groups, highlightColor } = await import('../plugins/916-video-editor/engine/effects/captions/v1.mjs');
+const { applyLimits } = await import('../plugins/916-video-editor/engine/lib/limits.mjs');
+const { probe } = await import('../plugins/916-video-editor/engine/lib/sources.mjs');
 
 // Speech at the word times, silence elsewhere: a tone that is on only during words.
 function speech(file) {
@@ -41,7 +41,7 @@ test('captions group at most N words or 18 letters and break at punctuation and 
   assert.equal(highlightColor(['#000000', '#FFFFFF', '#FF8800']), '#FF8800');
 });
 test('pop shows one more word each time; karaoke shows the group once with word times', async () => {
-  const { events } = await import('../engine/effects/captions/v1.mjs');
+  const { events } = await import('../plugins/916-video-editor/engine/effects/captions/v1.mjs');
   const g = words.slice(1, 4).map((w) => ({ ...w, show: w.text }));
   const pop = events(g, 2.4, 'pop', '&H0000FFFF', ['w3']);
   assert.deepEqual(pop.map((e) => [e.start, e.end]), [[0.7, 1.05], [1.05, 1.55], [1.55, 2.4]]);
@@ -90,8 +90,8 @@ test('every phase 2 effect together: join, cuts, captions, sound, zoom, look, lo
   assert.equal((await compile(p)).items.length, 1);
 });
 test('every sound can be made', async () => {
-  const { names, soundFile } = await import('../engine/lib/sounds.mjs');
-  const { probe } = await import('../engine/lib/sources.mjs');
+  const { names, soundFile } = await import('../plugins/916-video-editor/engine/lib/sounds.mjs');
+  const { probe } = await import('../plugins/916-video-editor/engine/lib/sources.mjs');
   for (const n of names()) {
     const f = await soundFile(n);
     assert.ok(fs.statSync(f).size > 1000, n);
@@ -99,7 +99,7 @@ test('every sound can be made', async () => {
   }
 });
 test('looks really change the picture, and strength mixes it', async () => {
-  const look = await import('../engine/effects/look/v1.mjs');
+  const look = await import('../plugins/916-video-editor/engine/effects/look/v1.mjs');
   const sat = (options) => {
     const item = { id: 'i-x', start: 0, end: 1, options: look.validate(options) };
     const graph = look.render(item, { plan: { duration: 1 } }).video('[0:v]', '[o]') + ';[o]signalstats,metadata=print:key=lavfi.signalstats.SATAVG';

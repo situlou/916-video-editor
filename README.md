@@ -6,7 +6,7 @@ Claude Code commands that edit vertical 9:16 videos (TikTok, Reels, Shorts) for 
 - The original video is never changed. Each edit is saved as a list of steps, so it can be undone or changed later.
 - Colors, font, and logo come from the person's brand, saved once with `/916-brand`.
 
-Status: version 0.1.0. All effects and styles work and pass the tests; they still need a full check inside Claude.
+Status: version 0.2.0, a Claude Code plugin. All effects and styles work and pass the tests; they still need a full check inside Claude.
 
 Design: [docs/designs/916-video-editor.md](docs/designs/916-video-editor.md).
 
@@ -73,16 +73,17 @@ There are three kinds of version:
 
 | What | Where | Rule |
 |---|---|---|
-| The editor | `VERSION` and `package.json` | `MAJOR.MINOR.PATCH`. PATCH: a fix. MINOR: a new effect, style, or option that does not change old videos. MAJOR: a change that breaks old projects or commands |
-| An effect | `engine/effects/<name>/v1.mjs`, `v2.mjs`, … | A new file when the effect would look or sound different in an old video. Each step in a recipe saves the effect version it was made with, so old projects stay the same |
+| The editor | `plugins/916-video-editor/VERSION`, `plugin.json`, `marketplace.json`, and `package.json` (all the same) | `MAJOR.MINOR.PATCH`. PATCH: a fix. MINOR: a new effect, style, or option that does not change old videos. MAJOR: a change that breaks old projects or commands |
+| An effect | `engine/effects/<name>/v1.mjs`, `v2.mjs`, … (in the plugin) | A new file when the effect would look or sound different in an old video. Each step in a recipe saves the effect version it was made with, so old projects stay the same |
 | A style | `"version"` in `engine/styles/<name>.json` | Goes up when the style's contents change. Already edited videos keep their steps |
 
-Each installed editor version stays in `~/.916-video/engine/<version>`; `current` points to the newest. An update never changes the brand or the projects.
+A new version reaches people through the marketplace when they update the plugin. An update never changes the brand or the projects, and old projects keep their effect versions.
 
 ### History
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.2.0 | 2026-12-04 | Now a Claude Code plugin with its own marketplace. `setup.ps1` prepares the Python parts and models the first time, with the person's OK; `install.ps1` is gone |
 | 0.1.0 | 2026-12-04 | First version. 16 effects and 5 styles. Clean, sales, mystery, and vintage styles at version 2: silence cut in all; sales with central zooms, behind-letter, objects, and price tags; mystery with color pop, mystery sound, and slow motion; vintage with collage halftone. Automatic cache cleaning, a `clean` command, and lighter final videos |
 
 When you change the version, add a line here.
@@ -104,50 +105,71 @@ Check them in PowerShell:
 node --version; ffmpeg -version; python --version
 ```
 
-### Install or update
+### Install
 
-From the repository folder:
+In Claude Code:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File install.ps1
+```
+/plugin install 916-video-editor --marketplace situlou/916-video-editor
 ```
 
-The script:
+On older versions of Claude Code, use two steps:
 
-1. Creates a Python environment in `~/.916-video/venv` and installs `requirements.txt` (about 600 MB).
-2. Downloads the MediaPipe cutout and hand models (about 10 MB) and checks their hashes.
-3. Copies the engine to `~/.916-video/engine/<version>` and points `~/.916-video/current` at it. Older versions stay for older projects.
-4. Copies each `skills/916-*/SKILL.md` to `~/.claude/skills/`.
+```
+/plugin marketplace add situlou/916-video-editor
+/plugin install 916-video-editor@916-video-editor
+```
 
-The speech model (about 1.5 GB) downloads the first time captions are made. The brand in `~/.916-video/profile` is never touched by an update.
-
-Options: `-Yes` skips the question; `-HomeDir <folder>` installs for another home folder.
+In the Claude app: Customize → Plugins → Add marketplace → `situlou/916-video-editor` → Add.
 
 Then open Claude Code in the folder with your video and type, for example, `/916-brand`, then `/916-style-clean`.
 
-### Remove
+**The first time** a command runs, Claude checks the computer with `setup.ps1`. If programs are missing, it says which and offers to install them. Then, with your OK, it downloads about 600 MB of Python parts and the MediaPipe models into `~/.916-video` (a few minutes, once). The speech model (about 1.5 GB) follows the first time captions are made. The brand in `~/.916-video/profile` is never touched by an update.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File uninstall.ps1
+### Update
+
+```
+/plugin marketplace update 916-video-editor
 ```
 
-This removes the commands, engine, Python environment, and models. Add `-RemoveBrand` to erase the brand too. Video projects are never removed.
+If the Python parts change in a new version, the next command prepares them again.
+
+### Remove
+
+```
+/plugin uninstall 916-video-editor
+```
+
+To also free the space used by the Python parts and models, run `uninstall.ps1` from the plugin folder. Add `-RemoveBrand` to erase the brand too. Video projects are never removed.
+
+### Try a local copy (developers)
+
+```
+/plugin marketplace add E:/path/to/916-video-editor
+/plugin install 916-video-editor@916-video-editor
+```
 
 ## Repository layout
 
 | Path | Content |
 |---|---|
-| `engine/cli.mjs` | Entry point. Every call prints one JSON object: `{ ok, code, message, data }` |
-| `engine/lib/` | Projects, recipe, timeline, rendering, cache, brand, transcript, cutout |
-| `engine/effects/<name>/v1.mjs` | One folder per effect. Each exports `validate` and `render` |
-| `engine/styles/*.json` | The styles |
-| `engine/templates/`, `engine/objects/`, `engine/sounds/` | Infographic templates, object drawings, sound formulas |
-| `engine/python/` | Transcription (faster-whisper), person cutout and hands (MediaPipe) |
-| `engine/schemas/` | JSON schemas for the brand, project, recipe, style, and plan |
-| `engine/GUIDE.md` | Shared steps every command follows |
-| `skills/916-*/SKILL.md` | One file per command: what Claude does for it |
-| `tests/` | Automatic tests (`*.test.mjs`) and manual check notes (`manual.md`) |
-| `docs/designs/` | The design |
+| `.claude-plugin/marketplace.json` | The marketplace: lists the plugin |
+| `plugins/916-video-editor/` | **The plugin**: everything people install. Nothing for testing goes here |
+| `…/.claude-plugin/plugin.json` | Plugin name, version, description, license, keywords |
+| `…/setup.ps1`, `…/uninstall.ps1` | First-time preparation, and removal of the Python parts and models |
+| `…/skills/916-*/SKILL.md` | One file per command: what Claude does for it |
+| `…/engine/cli.mjs` | Entry point. Every call prints one JSON object: `{ ok, code, message, data }` |
+| `…/engine/GUIDE.md` | Shared steps every command follows |
+| `…/engine/lib/` | Projects, recipe, timeline, rendering, cache, brand, transcript, cutout |
+| `…/engine/effects/<name>/v1.mjs` | One folder per effect. Each exports `validate` and `render` |
+| `…/engine/styles/*.json` | The styles |
+| `…/engine/templates/`, `objects/`, `sounds/` | Infographic templates, object drawings, sound formulas |
+| `…/engine/python/` | Transcription (faster-whisper), person cutout and hands (MediaPipe) |
+| `…/engine/schemas/` | JSON schemas for the brand, project, recipe, style, and plan |
+| `tests/` | Automatic tests (`*.test.mjs`) and manual check notes (`manual.md`). Not part of the plugin |
+| `docs/designs/` | The design. Not part of the plugin |
+
+`…` is `plugins/916-video-editor`.
 
 ## Contributing
 
@@ -169,7 +191,7 @@ git push -u origin feature/my-effect
 
 1. Open a pull request from your branch **to `dev`**. Say what changed, why, and how you checked it (tests, and a preview if the picture changes).
 2. After review and passing tests, it is merged into `dev`.
-3. When `dev` is ready for a release, a pull request **from `dev` to `main`** is opened. Before merging it, update `VERSION` and `package.json`, add a line to the version history in this README, and check the main commands inside Claude.
+3. When `dev` is ready for a release, a pull request **from `dev` to `main`** is opened. Before merging it, update the version in `VERSION`, `plugin.json`, `marketplace.json`, and `package.json`, run `claude plugin validate .` and `claude plugin validate plugins/916-video-editor`, add a line to the version history in this README, and check the main commands inside Claude.
 
 ### Rules
 
@@ -190,15 +212,15 @@ Cutout and hand tests run only when these are set:
 
 | Variable | Value |
 |---|---|
-| `VIDEO916_TEST_PYTHON` | Path to the Python of the installed environment |
+| `VIDEO916_TEST_PYTHON` | Path to the Python made by `setup.ps1` (`~/.916-video/venv/Scripts/python.exe`) |
 | `VIDEO916_TEST_MODELS` | Folder with `selfie_segmenter.tflite` and `hand_landmarker.task` |
 | `VIDEO916_TEST_PERSON` | A video of a person, for a full check |
 
 ### Add an effect
 
-1. Create `engine/effects/<name>/v1.mjs`. Export `name`, `version`, `kind` (`time`, `picture`, `layer`, or `audio`), `validate(options, ctx)`, and `render(item, ctx)`. Look at `zoom` (simple), `color-pop` (cutout), or `price-pop` (drawn graphic).
+1. Create `plugins/916-video-editor/engine/effects/<name>/v1.mjs`. Export `name`, `version`, `kind` (`time`, `picture`, `layer`, or `audio`), `validate(options, ctx)`, and `render(item, ctx)`. Look at `zoom` (simple), `color-pop` (cutout), or `price-pop` (drawn graphic).
 2. `validate` checks every option and fails with a clear code and message. It never invents data.
-3. Create `skills/916-<name>/SKILL.md`: when to use it, its options, and an example step.
+3. Create `plugins/916-video-editor/skills/916-<name>/SKILL.md`: when to use it, its options, and an example step. Start it with the same line as the other commands, which points to `engine/GUIDE.md`.
 4. Add tests in `tests/`.
 5. Add the effect to the table in this README and to the design.
 
@@ -206,11 +228,11 @@ To change how an existing effect looks in a way that changes old videos, add `v2
 
 ### Add or change a style
 
-Edit or add `engine/styles/<name>.json` (`whole`, `moments` with `perMinute`, and `guide`) and its `skills/916-style-<name>/SKILL.md`. The tests check that every style uses only existing effects.
+Edit or add `plugins/916-video-editor/engine/styles/<name>.json` (`whole`, `moments` with `perMinute`, and `guide`) and its `skills/916-style-<name>/SKILL.md` in the plugin. The tests check that every style uses only existing effects.
 
 ## Credits
 
-See [NOTICE.md](NOTICE.md). MediaPipe models (Apache 2.0), faster-whisper and Whisper (MIT). Ideas from `efectos-converzzo`, `tipografia-converzzo`, and `editar-mis-reels` (MIT); no code copied.
+See [NOTICE.md](plugins/916-video-editor/NOTICE.md). MediaPipe models (Apache 2.0), faster-whisper and Whisper (MIT). Ideas from `efectos-converzzo`, `tipografia-converzzo`, and `editar-mis-reels` (MIT); no code copied.
 
 ## License
 

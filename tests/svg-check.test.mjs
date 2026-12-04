@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { checkSvg } from '../engine/lib/svg-check.mjs';
+import { checkSvg } from '../plugins/916-video-editor/engine/lib/svg-check.mjs';
 import { root } from './helpers.mjs';
 test('library drawings pass the check', () => {
-  const dir = path.join(root, 'engine/objects');
+  const dir = path.join(root, 'plugins/916-video-editor/engine/objects');
   for (const f of fs.readdirSync(dir)) assert.ok(checkSvg(fs.readFileSync(path.join(dir, f), 'utf8')), f);
 });
 test('scripts, links, outside files, and odd markup are refused', () => {

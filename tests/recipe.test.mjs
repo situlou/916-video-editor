@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { isolate, fakeProject } from './helpers.mjs';
 isolate();
-const { add, undo, read, replay } = await import('../engine/lib/recipe.mjs');
-const { compile } = await import('../engine/lib/compile.mjs');
-const { load } = await import('../engine/lib/effects.mjs');
+const { add, undo, read, replay } = await import('../plugins/916-video-editor/engine/lib/recipe.mjs');
+const { compile } = await import('../plugins/916-video-editor/engine/lib/compile.mjs');
+const { load } = await import('../plugins/916-video-editor/engine/lib/effects.mjs');
 const anchor = { source: 's1', start: 1, end: 2 };
 test('add, replace, remove, and undo', async () => {
   const p = fakeProject(isolate());

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import * as t from '../engine/lib/timeline.mjs';
+import * as t from '../plugins/916-video-editor/engine/lib/timeline.mjs';
 const src = [{ id: 's1', duration: 100 }, { id: 's2', duration: 100 }];
 const near = (a, b) => assert.ok(Math.abs(a - b) < 0.04, `${a} is not ${b}`);
 test('2:50 in a preview maps through join, cut, and slow motion', () => {

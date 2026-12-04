@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TEMPLATES } from '../engine/effects/infographic/v1.mjs';
-import { palette, formatNumber } from '../engine/lib/draw.mjs';
-import { checkSvg } from '../engine/lib/svg-check.mjs';
+import { TEMPLATES } from '../plugins/916-video-editor/engine/effects/infographic/v1.mjs';
+import { palette, formatNumber } from '../plugins/916-video-editor/engine/lib/draw.mjs';
+import { checkSvg } from '../plugins/916-video-editor/engine/lib/svg-check.mjs';
 const good = {
   counter: { value: 3000, label: 'clientes', suffix: '+' },
   list: { title: 'Pasos', items: ['Uno', 'Dos', 'Tres'] },
@@ -40,7 +40,7 @@ test('list items wait for their words', () => {
   assert.equal(at(1.0), 1); assert.equal(at(2.0), 2); assert.equal(at(3.6), 3);
 });
 test('price tag: prices kept as written, discount worked out, nothing invented', async () => {
-  const price = await import('../engine/effects/price-pop/v1.mjs');
+  const price = await import('../plugins/916-video-editor/engine/effects/price-pop/v1.mjs');
   assert.equal(price.priceValue('$89.900'), 89900); assert.equal(price.priceValue('$29.99'), 29.99); assert.equal(price.priceValue('S/ 1.250,50'), 1250.5);
   const ctx = { anchor: { source: 's1', start: 1, end: 2 }, project: { sources: [{ id: 's1', duration: 10 }] } };
   const o = price.validate({ product: 'Lentes', before: '$89.900', now: '$59.900' }, ctx);

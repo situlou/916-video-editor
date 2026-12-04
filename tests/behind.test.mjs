@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { isolate, sample, root } from './helpers.mjs';
 const dir = isolate();
-process.env.VIDEO916_EFFECTS = path.join(root, 'engine/effects');
+process.env.VIDEO916_EFFECTS = path.join(root, 'plugins/916-video-editor/engine/effects');
 const py = process.env.VIDEO916_TEST_PYTHON, models = process.env.VIDEO916_TEST_MODELS, person = process.env.VIDEO916_TEST_PERSON;
 const ready = Boolean(py && models && fs.existsSync(py) && fs.existsSync(path.join(models, 'selfie_segmenter.tflite')));
 if (ready) {
@@ -14,12 +14,12 @@ if (ready) {
   fs.mkdirSync(path.join(process.env.VIDEO916_HOME, 'models'), { recursive: true });
   for (const f of fs.readdirSync(models)) fs.copyFileSync(path.join(models, f), path.join(process.env.VIDEO916_HOME, 'models', f));
 }
-const project = await import('../engine/lib/project.mjs');
-const { add, read } = await import('../engine/lib/recipe.mjs');
-const { compile } = await import('../engine/lib/compile.mjs');
-const { preview } = await import('../engine/lib/preview.mjs');
-const { setConsent } = await import('../engine/lib/profile.mjs');
-const { layout } = await import('../engine/effects/behind-letter/v1.mjs');
+const project = await import('../plugins/916-video-editor/engine/lib/project.mjs');
+const { add, read } = await import('../plugins/916-video-editor/engine/lib/recipe.mjs');
+const { compile } = await import('../plugins/916-video-editor/engine/lib/compile.mjs');
+const { preview } = await import('../plugins/916-video-editor/engine/lib/preview.mjs');
+const { setConsent } = await import('../plugins/916-video-editor/engine/lib/profile.mjs');
+const { layout } = await import('../plugins/916-video-editor/engine/effects/behind-letter/v1.mjs');
 setConsent(true);
 const w = (...t) => t.map((text) => ({ text, at: 0 }));
 
