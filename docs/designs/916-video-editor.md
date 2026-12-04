@@ -131,12 +131,12 @@ The references solve only part of this. `efectos-converzzo` has many effects but
 
 | What | Where |
 |---|---|
-| Command files | `~/.claude/skills/916-*/` |
-| Engine, one folder per version | `~/.916-video/engine/<version>/` |
+| Commands and engine | The Claude Code plugin `916-video-editor`, installed from the marketplace in this repository |
+| Python parts and models | `~/.916-video/venv/`, `~/.916-video/models/`, made by `setup.ps1` |
 | Brand, consent, "always" rules | `~/.916-video/profile/` |
 | One edit | `916-projects/<name>/`, next to the first video |
 
-Updates add an engine folder and replace command files. They never touch the profile or projects. Old engine folders stay because old recipe steps may need them.
+Since version 0.2.0 the editor is a plugin: an update replaces the plugin folder, and `setup.ps1` prepares the Python parts again only when `requirements.txt` or a model changes. Updates never touch the profile or projects. Old recipe steps keep working because each effect version stays in the engine (`v1.mjs`, `v2.mjs`, …) instead of keeping old engine folders. Before 0.2.0, `install.ps1` copied commands to `~/.claude/skills` and kept one engine folder per version.
 
 ### The recipe
 
@@ -198,7 +198,7 @@ Claude writes SVG only for `/916-object`. Infographics use fixed templates with 
 | `/916-zoom` | Amount, speed, and return | `zoom-in`, `zoom-suave` |
 | `/916-slow-motion` | Speed 0.2 to 0.9; slow or silent audio | `camara-lenta` |
 | `/916-look` | Warm, cold, film, black and white, vintage, or vivid; grain | `look`, `grano` |
-| `/916-logo` | Corner or full screen; start, end, or a given time | `logo-sting` |
+| `/916-logo` | 9 named spots, any point (`{ x, y }`, kept on screen), or full screen; size; start, end, or a given time | `logo-sting` |
 | `/916-behind-letter` | Shows the words said at that time behind the person | New, using a cutout |
 | `/916-color-pop` | The person stays in color; the background turns black and white, with soft start and end | `color-pop` |
 | `/916-background` | The person on a new background: brand color, another color, photo, or video. The cutout edge is pulled in so the old background does not show | `cambiar-fondo` |
@@ -374,12 +374,16 @@ All files are new unless marked Modify. Paths start at the project root.
 | `./README.md` | How to install, use, update, and remove the commands |
 | `./CLAUDE.md` (Modify) | Project rules: English development, no npm packages, no changes to originals |
 | `./NOTICE.md` | Credits and licenses for references, MediaPipe, faster-whisper, and fonts |
-| `./VERSION` | Engine version used by the installer |
+| `./.claude-plugin/marketplace.json` | The marketplace that lists the plugin |
+| `./plugins/916-video-editor/.claude-plugin/plugin.json` | Plugin name, version, and description |
+| `./VERSION` | Editor version; the same number goes in `plugin.json`, `marketplace.json`, and `package.json` |
 | `./package.json` | Node 22 or later, test command, no packages |
 | `./requirements.txt` | Fixed versions of faster-whisper and MediaPipe. The Phase 0 trial sets them and the Python version |
 | `./.gitignore` | Leaves out videos, cache, models, and Python environments |
-| `./install.ps1` | Checks FFmpeg, Node, Edge, and Python; shows download size; asks; copies commands and engine; downloads the MediaPipe model and checks its hash. Stops without touching the profile if a step fails |
-| `./uninstall.ps1` | Removes commands and engine. Keeps profile and projects unless the person asks |
+| `./setup.ps1` | Checks FFmpeg, Node, Edge, and Python; reports what is missing; with the person's OK, installs the Python parts and the MediaPipe models (hash checked). Never touches the profile |
+| `./uninstall.ps1` | Removes the Python parts and models, and copies left by the old installer. Keeps profile and projects unless the person asks |
+
+Since version 0.2.0, the files in this list from `./NOTICE.md` on, and the `./engine/` and `./skills/` files below, are inside `./plugins/916-video-editor/`. `./tests/`, `./docs/`, and `./package.json` stay at the top of the repository and are not part of the plugin.
 
 #### 2. Engine
 

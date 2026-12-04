@@ -1,0 +1,17 @@
+---
+name: 916-captions-pop
+description: Adds pop captions to a vertical 9:16 video: each word appears with a small jump when it is said, and the word being said is in the brand color. Use with /916-captions-pop or when the person asks for pop, animated, or word-by-word captions or subtitles.
+---
+
+# /916-captions-pop
+
+Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory) and follow it.
+
+This type: each word appears with a small jump when it is said. Good for fast or funny videos. The other type is `/916-captions-karaoke`. A video has one set of captions: if it already has captions, change them with `replaces` instead of adding more.
+
+1. Read the words with `CLI words`. Each word has an `id`.
+2. Choose 1 or 2 important words per sentence to make a little bigger: names, numbers, and key ideas. If the person named words, use theirs.
+3. If a word looks wrong (a name or brand), ask once. Put fixes in `corrections` as `{ "w12": "Grunning" }`. Never change what the person said in meaning.
+4. Options: `maxWords` (1 to 5, default 3; a group also stops at 18 letters), `highlightWordIds`, `corrections`, `position` (`bottom` or `middle`), `upper` (capital letters, default true).
+5. Send `{ "steps": [{ "command": "captions", "options": { "mode": "pop" } }] }` with the options you chose. To switch type, send `{ "replaces": "<captions id>", "options": { "mode": "..." } }`.
+6. Make the preview and check 2 frames: text is readable and not over the face.

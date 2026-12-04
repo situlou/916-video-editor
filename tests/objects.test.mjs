@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { recolor } from '../engine/lib/recolor.mjs';
-import { handAt } from '../engine/lib/hands.mjs';
-import { checkSvg } from '../engine/lib/svg-check.mjs';
+import { recolor } from '../plugins/916-video-editor/engine/lib/recolor.mjs';
+import { handAt } from '../plugins/916-video-editor/engine/lib/hands.mjs';
+import { checkSvg } from '../plugins/916-video-editor/engine/lib/svg-check.mjs';
 import { root } from './helpers.mjs';
 const brand = ['#0B1F3A', '#F2C14E', '#FFFFFF'];
 const colorsIn = (s) => new Set(s.match(/#[0-9A-Fa-f]{6}\b/g).map((c) => c.toUpperCase()));
@@ -19,7 +19,7 @@ test('shades that share a brand color stay different', () => {
   assert.equal(colorsIn(out).size, 4);
 });
 test('every library object can be recolored and still passes the check', () => {
-  const dir = path.join(root, 'engine/objects');
+  const dir = path.join(root, 'plugins/916-video-editor/engine/objects');
   for (const f of fs.readdirSync(dir)) checkSvg(recolor(fs.readFileSync(path.join(dir, f), 'utf8'), brand));
   assert.equal(recolor('<svg><rect fill="#123456"/></svg>', ['#FFFFFF', '#FAFAFA', '#F5F5F5']), '<svg><rect fill="#123456"/></svg>');
 });

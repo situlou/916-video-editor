@@ -4,12 +4,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { isolate, sample } from './helpers.mjs';
 const dir = isolate();
-const project = await import('../engine/lib/project.mjs');
-const { add } = await import('../engine/lib/recipe.mjs');
-const { preview, moment } = await import('../engine/lib/preview.mjs');
-const { exportFinal } = await import('../engine/lib/export.mjs');
-const { probe } = await import('../engine/lib/sources.mjs');
-const { hashFile } = await import('../engine/lib/files.mjs');
+const project = await import('../plugins/916-video-editor/engine/lib/project.mjs');
+const { add } = await import('../plugins/916-video-editor/engine/lib/recipe.mjs');
+const { preview, moment } = await import('../plugins/916-video-editor/engine/lib/preview.mjs');
+const { exportFinal } = await import('../plugins/916-video-editor/engine/lib/export.mjs');
+const { probe } = await import('../plugins/916-video-editor/engine/lib/sources.mjs');
+const { hashFile } = await import('../plugins/916-video-editor/engine/lib/files.mjs');
 test('previews and exports joined videos without changing them', async () => {
   const a = sample(path.join(dir, 'vídeo uno.mp4')), b = sample(path.join(dir, "b's clip.mp4"), { size: '640x360', audio: false });
   const before = [await hashFile(a), await hashFile(b)];

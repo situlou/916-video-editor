@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { isolate } from './helpers.mjs';
-const { setBrand, getBrand } = await import('../engine/lib/brand.mjs');
-const profile = await import('../engine/lib/profile.mjs');
+const { setBrand, getBrand } = await import('../plugins/916-video-editor/engine/lib/brand.mjs');
+const profile = await import('../plugins/916-video-editor/engine/lib/profile.mjs');
 const colors = ['#112233', '#445566', '#778899'];
 test('needs 3 different valid colors and a logo answer', () => {
   isolate();
