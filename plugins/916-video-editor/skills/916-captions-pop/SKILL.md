@@ -5,7 +5,7 @@ description: Adds pop captions to a vertical 9:16 video: each word appears with 
 
 # /916-captions-pop
 
-Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory) and follow it.
+Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory). It works only on the person's Windows PC: do its step 0 first and follow it.
 
 This type: each word appears with a small jump when it is said. Good for fast or funny videos. The other type is `/916-captions-karaoke`. A video has one set of captions: if it already has captions, change them with `replaces` instead of adding more.
 

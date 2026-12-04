@@ -5,7 +5,7 @@ description: Keeps the person in color and turns the background black and white 
 
 # /916-color-pop
 
-Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory) and follow it.
+Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory). It works only on the person's Windows PC: do its step 0 first and follow it.
 
 1. Choose the moment: a key sentence or a turn in the story, 2 to 6 seconds. With no anchor it covers the whole video.
 2. Options: `transition` (0 to 1 second of soft start and end, default 0.35).

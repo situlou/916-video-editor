@@ -5,7 +5,7 @@ description: Turns the person in a vertical 9:16 video into a printed paper cuto
 
 # /916-collage-halftone
 
-Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory) and follow it.
+Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory). It works only on the person's Windows PC: do its step 0 first and follow it.
 
 1. Choose the moment: an intro or a strong moment, 2 to 5 seconds. It hides the original background. With no anchor it covers the whole video.
 2. Options: `paper` (kraft color, default `#C9A57A`), `ink` (dark print color, default `#1B1B1B`), `accent` (torn paper color: `brand`, default, or a color), `transition` (0 to 1 second).
