@@ -20,6 +20,10 @@ export function wrap(text, size, width, maxLines = 3) {
   if (lines.length > maxLines) { lines.length = maxLines; lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, '') + '…'; }
   return lines;
 }
+// Width of one line of heavy text (Arial Black widths, per 1 px of font size), with 10% to spare for brand fonts.
+const HEAVY = { digit: 0.667, '.': 0.333, ',': 0.333, ' ': 0.333, '/': 0.278, '-': 0.333, '%': 1, '$': 0.667, '€': 0.667, '£': 0.667, upper: 0.78, lower: 0.667 };
+export const heavyWidth = (text, size, spacing = 0) => [...String(text)].reduce((w, c) =>
+  w + (/\d/.test(c) ? HEAVY.digit : HEAVY[c] ?? (c === c.toLowerCase() && c !== c.toUpperCase() ? HEAVY.lower : HEAVY.upper)) * size * 1.1 + spacing, 0);
 export const fitSize = (text, size, width, min = 36) => { let s = size; while (s > min && String(text).length * s * 0.58 > width) s -= 4; return s; };
 export function textLines(lines, { x, y, size, color, weight = 700, anchor = 'start', gap = 1.15 }) {
   return lines.map((l, i) => `<text x="${x}" y="${(y + i * size * gap).toFixed(1)}" font-size="${size}" font-weight="${weight}" fill="${color}" text-anchor="${anchor}" font-family="Brand, Arial, sans-serif">${esc(l)}</text>`).join('');
