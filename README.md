@@ -32,90 +32,40 @@ When the video is done, `clean` removes the cache and previews. It keeps the rec
 
 ## Effects
 
-| Command | Version | What it does |
-|---|---|---|
-| `/916-brand` | — | Saves the brand: name, 3 colors, font, logo |
-| `/916-undo` | — | Removes the last change |
-| `/916-join` | v1 | Joins several videos in the chosen order |
-| `/916-cut-silence` | v1 | Cuts pauses |
-| `/916-captions-pop` | v1 | Captions that appear word by word |
-| `/916-captions-karaoke` | v1 | Captions that fill with color as they are said |
-| `/916-sound` | v1 | Short sound effects |
-| `/916-zoom` | v1 | Moves the camera closer, then back |
-| `/916-look` | v1 | Changes the color of the picture |
-| `/916-logo` | v1 | Shows the logo |
-| `/916-infographic` | v1 | Graphics with the person's data |
-| `/916-object` | v1 | A drawn object on screen |
-| `/916-slow-motion` | v1 | Slows a moment down |
-| `/916-behind-letter` | v1 | Big words behind the person |
-| `/916-color-pop` | v1 | The person in color, the background in black and white |
-| `/916-background` | v1 | A new background behind the person |
-| `/916-price-pop` | v1 | A price tag with a discount |
-| `/916-collage-halftone` | v1 | The person as a printed paper cutout |
+| Command | Version | What it does | Main options |
+|---|---|---|---|
+| `/916-brand` | — | Saves the brand once: name, 3 colors, font, logo. Every style needs it | — |
+| `/916-undo` | — | Removes the last change: one effect or a whole style | — |
+| `/916-join` | v1 | Joins several videos in the chosen order | `sources` |
+| `/916-cut-silence` | v1 | Cuts pauses without cutting words | `minimum`, `margin`, `protect` |
+| `/916-captions-pop` | v1 | Captions where each word appears as it is said | `maxWords`, `highlightWordIds`, `corrections` |
+| `/916-captions-karaoke` | v1 | Captions in groups; each word fills with the brand color as it is said | `maxWords`, `highlightWordIds`, `corrections` |
+| `/916-sound` | v1 | A short sound: appear, whoosh, hit, notice, key, mystery, stamp | `sound`, `volume` |
+| `/916-zoom` | v1 | Moves the camera closer, then back | `amount`, `speed`, `center` |
+| `/916-look` | v1 | Changes the color: warm, cold, film, black and white, vintage, vivid | `look`, `strength`, `grain`, `vignette` |
+| `/916-logo` | v1 | Shows the logo (or the brand name) in a corner or full screen | `position`, `when`, `duration` |
+| `/916-infographic` | v1 | Animated graphics with the person's data: counter, list, comparison, bar, cards, chat, bubble. Never invents data | `template`, `data`, `revealWordIds` |
+| `/916-object` | v1 | A drawn object in brand colors, centered or on the person's open hand | `name`, `position`, `size` |
+| `/916-slow-motion` | v1 | Slows a moment down | `speed`, `audio` |
+| `/916-behind-letter` | v1 | 1 to 3 big words behind the person's head | `text`, `duration`, `color` |
+| `/916-color-pop` | v1 | The person in color, the background in black and white | `transition` |
+| `/916-background` | v1 | A new background behind the person: color, photo, or video | `color`, `file`, `blur` |
+| `/916-price-pop` | v1 | Price tag: old price struck through, new price rolling, discount stamp. Never invents prices | `product`, `before`, `now`, `note` |
+| `/916-collage-halftone` | v1 | The person as a printed paper cutout on kraft paper, moving like stop motion | `paper`, `ink`, `accent` |
 
-### Effect details
-
-Times are in seconds. Every effect uses the brand colors unless the person asks for others.
-
-**`/916-brand`**: Saves the brand once for all videos: name, 3 colors (dark, accent, light), font file, and logo image. Every style needs it. It lives in `~/.916-video/profile` and updates never change it.
-
-**`/916-undo`**: Removes the last change: one effect, or a whole style. The person's own effects stay when a style is undone.
-
-**`/916-join`**: Joins 2 or more videos into one. Claude confirms the order first. Option: `sources` (the order).
-
-**`/916-cut-silence`**: Cuts pauses using the word times and the sound level, so words are not cut in half. Options: `minimum` (shortest pause that is cut, default 0.7), `margin` (time kept before and after words, default 0.12), `protect` (pauses the person wants to keep).
-
-**`/916-captions-pop`**: Captions where each word appears when it is said, with a small jump. Up to 3 words or 18 letters on screen. Options: `maxWords`, `highlightWordIds` (words shown bigger), `corrections` (fix a word the transcript got wrong, such as a brand name), `position`, `upper` (capital letters, default yes).
-
-**`/916-captions-karaoke`**: Captions shown in groups; each word fills with the accent color as it is said. Same options as pop captions. Both are one effect (`captions`) with `mode` `pop` or `karaoke`.
-
-**`/916-sound`**: Adds a short sound at a moment. Sounds are made with FFmpeg, so there are no sound files: `appear`, `whoosh`, `hit`, `notice`, `key`, `mystery` (a low hum that grows), `stamp`. Options: `sound`, `volume`. At most 3 per minute.
-
-**`/916-zoom`**: Moves the camera closer during a moment and back after. Options: `amount` (1.05 to 2, default 1.25), `speed` (seconds to reach it, default 0.45), `center` (the point to move to, default the face area), `return` (go back, default yes). Two zooms cannot overlap.
-
-**`/916-look`**: Changes the color of the whole video or a moment. Options: `look` (`warm`, `cold`, `film`, `black-white`, `vintage`, `vivid`, `none`), `strength` (0 to 1), `grain` (film grain, 0 to 2), `vignette` (dark edges, 0 to 1).
-
-**`/916-logo`**: Shows the logo in a corner or full screen. With no logo image, it shows the brand name as text. Options: `position` (corners or `full`), `when` (`start`, `end`, or a time), `duration`.
-
-**`/916-infographic`**: Animated graphics with data the person said or gave: `counter`, `list`, `comparison`, `bar`, `cards`, `chat`, `bubble`. Parts can appear when their word is said (`revealWordIds`). It sits at chest height so it does not cover the face. Data is never invented: if a number is missing, the preview shows a box that asks for it (`missing`) and the final video leaves it out. Options: `template`, `data`, `duration` (default 4), `position`.
-
-**`/916-object`**: A drawn object (cup, phone, house, car, book, coin, clock, heart, star, laptop, glasses), or a new drawing Claude makes and checks. It appears centered at chest height, at the top, in a corner, or on the person's open hand, following the hand. It takes the brand colors and has a white sticker edge. Options: `name` or `svgFile`, `position`, `size`, `duration` (default 2), `colors` (`brand` or `original`).
-
-**`/916-slow-motion`**: Slows a moment down. Options: `speed` (0.2 to 0.9, default 0.5), `audio` (`slow` or `silent`). The video gets longer by that amount.
-
-**`/916-behind-letter`**: 1 to 3 big words behind the person, above the head, with the head covering the lower part of the letters. Each word appears when it is said. It needs a person clearly visible. Options: `text`, `duration` (up to 4), `color` (`brand` or `white`).
-
-**`/916-color-pop`**: The person stays in color while the background turns black and white, with a soft start and end. For a key sentence or the whole video. It is subtle when the background already has little color. Option: `transition`.
-
-**`/916-background`**: Cuts the person out and puts a new background behind: a brand color, another color, a photo, or a video. The cut edge is pulled in so the old background does not show around the hair. Edges are soft, not perfect. Options: `color` or `file`, `blur`, `transition`.
-
-**`/916-price-pop`**: A price tag beside the person: the old price is struck through, the new price rolls into place, and a discount stamp lands, with a pop and a stamp sound. Prices are shown exactly as written in the person's country (`$89.900`, `S/ 120`); the discount is worked out if not given. Prices are never invented. Options: `product`, `before`, `now`, `discount`, `note` (such as "Solo hoy"), `side`, `duration` (default 3.5), `missing`.
-
-**`/916-collage-halftone`**: The person as a printed paper cutout: halftone dots, a white paper edge, and a shadow, on kraft paper with torn colored papers behind, moving a little every 3 frames like stop motion. The light is lifted first so dark videos still print clearly. Options: `paper` (kraft color), `ink` (print color), `accent` (torn paper color, brand by default), `transition`.
+Effects that cut out the person need one person clearly visible; if there is none, nothing is added and Claude explains why.
 
 ## Styles
 
-A style edits the whole video in one go. The engine adds the effects that cover the whole video; Claude chooses the moments for the rest, within a limit per minute. The person's own requests win over the style. `/916-undo` removes the whole style, and applying another style replaces it.
+A style edits the whole video in one go, as one change: `/916-undo` removes it, and another style replaces it. The person's own requests win over the style.
 
-| Command | Version | Whole video | Moments Claude chooses (per minute) |
-|---|---|---|---|
-| `/916-style-clean` | 2 | Cut silence, karaoke captions | None |
-| `/916-style-infographic` | 1 | Cut silence, karaoke captions | Up to 4 infographics, 2 objects, 3 sounds |
-| `/916-style-sales` | 2 | Cut silence (short), pop captions | Up to 4 central zooms, 3 behind-letter, 3 objects, 3 price tags |
-| `/916-style-mystery` | 2 | Cut silence, karaoke captions, color pop | Up to 3 mystery sounds, 1 slow motion |
-| `/916-style-vintage` | 2 | Cut silence, karaoke captions, collage halftone | None |
-
-### Style details
-
-**`/916-style-clean`**: Simple and clear, for any video. Pauses are cut and karaoke captions are added, with 1 key word per sentence shown bigger. Nothing else.
-
-**`/916-style-infographic`**: Explains with pictures, for tips, steps, and numbers. An infographic appears where the person says numbers, steps, lists, or comparisons, using only their data; an object appears when a thing is named; a soft sound marks each graphic. Graphics are at least 3 seconds apart and never cover the face.
-
-**`/916-style-sales`**: Fast and direct, for products and offers. Pauses are cut short, captions pop word by word, quick central zooms mark strong sentences, big words go behind the person on the brand, the product, and the promise, objects appear when a product is named, and a price tag appears for each price said. With no price in the video, Claude asks for it.
-
-**`/916-style-mystery`**: Slow and curious, for stories and reveals. The person stays in color over a black and white background for the whole video, a tense sound marks the hook and the moment before the reveal, and the reveal is slowed down.
-
-**`/916-style-vintage`**: Old printed paper, for a creative or retro feel. The whole video becomes a halftone collage on kraft paper with torn brand-color papers, moving like stop motion, with karaoke captions.
+| Command | Version | Best for | Whole video | Moments Claude chooses (per minute) |
+|---|---|---|---|---|
+| `/916-style-clean` | 2 | Any video | Cut silence, karaoke captions | None |
+| `/916-style-infographic` | 1 | Tips, steps, numbers | Cut silence, karaoke captions | Up to 4 infographics, 2 objects, 3 sounds |
+| `/916-style-sales` | 2 | Products and offers | Cut silence (short), pop captions | Up to 4 zooms, 3 behind-letter, 3 objects, 3 price tags |
+| `/916-style-mystery` | 2 | Stories and reveals | Cut silence, karaoke captions, color pop | Up to 3 mystery sounds, 1 slow motion |
+| `/916-style-vintage` | 2 | Creative, retro feel | Cut silence, karaoke captions, collage halftone | None |
 
 ## Versions
 
@@ -250,7 +200,7 @@ Cutout and hand tests run only when these are set:
 2. `validate` checks every option and fails with a clear code and message. It never invents data.
 3. Create `skills/916-<name>/SKILL.md`: when to use it, its options, and an example step.
 4. Add tests in `tests/`.
-5. Add the effect to this README (table and details) and to the design.
+5. Add the effect to the table in this README and to the design.
 
 To change how an existing effect looks in a way that changes old videos, add `v2.mjs` instead of editing `v1.mjs`: projects keep the version they were made with.
 
@@ -261,3 +211,7 @@ Edit or add `engine/styles/<name>.json` (`whole`, `moments` with `perMinute`, an
 ## Credits
 
 See [NOTICE.md](NOTICE.md). MediaPipe models (Apache 2.0), faster-whisper and Whisper (MIT). Ideas from `efectos-converzzo`, `tipografia-converzzo`, and `editar-mis-reels` (MIT); no code copied.
+
+## License
+
+[MIT](LICENSE). Free to use, change, and share, including for commercial use, as long as the copyright notice and license stay with the code. It comes with no warranty.
