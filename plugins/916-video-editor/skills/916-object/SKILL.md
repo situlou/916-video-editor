@@ -5,7 +5,7 @@ description: Shows a flat drawn object in the brand colors (like glasses, a phon
 
 # /916-object
 
-Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory). It works only on the person's Windows PC: do its step 0 first and follow it.
+Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory). It works only on the person's own Windows PC or Mac: do its step 0 first and follow it.
 
 1. Find the moment where the thing is said, with `CLI words`.
 2. **Library first.** If one fits, use `"name"`: book, car, clock, coin, cup, glasses, heart, house, laptop, phone, star.

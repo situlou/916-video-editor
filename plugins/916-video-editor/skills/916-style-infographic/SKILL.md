@@ -5,7 +5,7 @@ description: Edits a whole vertical 9:16 video in one go with explained-with-pic
 
 # /916-style-infographic
 
-Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory). It works only on the person's Windows PC: do its step 0 first and follow it.
+Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory). It works only on the person's own Windows PC or Mac: do its step 0 first and follow it.
 
 This command edits the whole video. It is one change: `/916-undo` removes it all, and another style replaces it. Effects the person added on their own stay.
 

@@ -5,7 +5,7 @@ description: Adds a sound effect at a moment of a vertical 9:16 video - appear, 
 
 # /916-sound
 
-Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory). It works only on the person's Windows PC: do its step 0 first and follow it.
+Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory). It works only on the person's own Windows PC or Mac: do its step 0 first and follow it.
 
 1. Find the moment: a time from the last preview (use `CLI moment`) or a word from `CLI words`.
 2. Pick the sound: `appear` (something shows up), `whoosh` (movement or change), `hit` (strong point), `notice` (attention), `key` (typing or a small detail). If the person names a sound that is not in this list, offer the closest one.
