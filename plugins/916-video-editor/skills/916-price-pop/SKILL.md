@@ -5,7 +5,7 @@ description: Shows a price tag in a vertical 9:16 video: the old price struck th
 
 # /916-price-pop
 
-Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory) and follow it.
+Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory). It works only on the person's Windows PC: do its step 0 first and follow it.
 
 1. Find the prices. If the person wrote them, use them as written. If not, read `CLI words` and look for prices ("cuesta", "vale", "antes", "ahora", "precio", "descuento", "$").
 2. Never invent a price. If one is not clear, ask. If the person wants a draft first, send `"missing": { "ask": "<which price, in their language>" }`: the preview shows a box asking for it, and export leaves it out.
