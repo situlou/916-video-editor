@@ -4,6 +4,7 @@ Talk in the person's language, in short and simple sentences. Do the work yourse
 
 `<plugin>` is the plugin folder: two levels above the folder of the command you are running (shown as its base directory). `CLI` means `node "<plugin>/engine/cli.mjs"`. Each call prints one JSON object. If `ok` is false, explain `message` and stop. Send data as a JSON file with `--input <file>`; do not put the person's text in a shell command.
 
+0. **Only on the person's own Windows computer.** This plugin edits videos on the person's PC: in Claude Code, or in the Code tab of Claude Desktop working on a folder of their PC. First check where you are: run `powershell -NoProfile -Command "[Environment]::OSVersion.Platform"`. It must print `Win32NT`. If it prints something else or fails, or the system is not Windows (for example a Linux or cloud sandbox), stop right away and say, in 2 short lines: "This editor works on your Windows PC. Open Claude Code, or the Code tab in Claude Desktop, in the folder with your video, and run the command again." Never install the engine or Python parts somewhere else, never adapt the engine to another system or browser, and never copy models, the brand, or videos from the PC to another machine: it is slow and has to be done again in every chat.
 1. Run `powershell -NoProfile -ExecutionPolicy Bypass -File "<plugin>/setup.ps1"`. It prints one line:
    - `READY`: go on.
    - `MISSING <names>`: say which programs are missing (Node 22 or later, FFmpeg, Python, Edge) and offer to install them with `winget`. Never install without permission.

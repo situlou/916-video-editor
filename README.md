@@ -83,6 +83,7 @@ A new version reaches people through the marketplace when they update the plugin
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.2.1 | 2026-12-04 | The commands stop at once outside the person's Windows PC (for example in Claude Desktop Chat or Cowork, which run in the cloud) and say where to open them, instead of rebuilding the editor in the cloud |
 | 0.2.0 | 2026-12-04 | Now a Claude Code plugin with its own marketplace. `setup.ps1` prepares the Python parts and models the first time, with the person's OK; `install.ps1` is gone. The price tag grows to fit long prices and the price never leaves it; long prices finish rolling on their real digits. The logo can go in 9 spots, any point, or full screen, with a size |
 | 0.1.0 | 2026-12-04 | First version. 16 effects and 5 styles. Clean, sales, mystery, and vintage styles at version 2: silence cut in all; sales with central zooms, behind-letter, objects, and price tags; mystery with color pop, mystery sound, and slow motion; vintage with collage halftone. Automatic cache cleaning, a `clean` command, and lighter final videos |
 
@@ -120,7 +121,7 @@ On older versions of Claude Code, use two steps:
 /plugin install 916-video-editor@916-video-editor
 ```
 
-In the Claude app: Customize → Plugins → Add marketplace → `situlou/916-video-editor` → Add.
+In Claude Desktop: Customize → Plugins → Add marketplace → `situlou/916-video-editor` → Add. **Use it in the Code tab, on a folder of your PC.** Chat and Cowork run in the cloud, where the editor cannot reach your PC's FFmpeg, Edge, and Python; the commands say so and stop.
 
 Then open Claude Code in the folder with your video and type, for example, `/916-brand`, then `/916-style-clean`.
 

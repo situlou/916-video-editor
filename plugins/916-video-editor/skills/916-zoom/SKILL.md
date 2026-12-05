@@ -5,7 +5,7 @@ description: Zooms in on a moment of a vertical 9:16 video and back out. Use wit
 
 # /916-zoom
 
-Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory) and follow it.
+Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory). It works only on the person's Windows PC: do its step 0 first and follow it.
 
 1. Find the moment (start and end) with `CLI moment` or `CLI words`.
 2. Options: `amount` (1.05 to 2, default 1.25), `speed` (seconds to reach it, default 0.45; "fast" is 0.15, "slow" is 1), `center` (`{ "x": 0.5, "y": 0.4 }`, from 0 to 1; look at a frame if the face is not centered), `return` (false keeps the zoom until the end of the moment and then cuts back).

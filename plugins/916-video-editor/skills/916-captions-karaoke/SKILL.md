@@ -5,7 +5,7 @@ description: Adds karaoke captions to a vertical 9:16 video: a group of words sh
 
 # /916-captions-karaoke
 
-Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory) and follow it.
+Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory). It works only on the person's Windows PC: do its step 0 first and follow it.
 
 This type: a group of up to 3 words shows, and each word fills with the brand color when it is said. Good for explanations. The other type is `/916-captions-pop`. A video has one set of captions: if it already has captions, change them with `replaces` instead of adding more.
 
