@@ -5,7 +5,7 @@ description: Adds a drawn infographic to a moment of a vertical 9:16 video - cou
 
 # /916-infographic
 
-Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory). It works only on the person's Windows PC: do its step 0 first and follow it.
+Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory). It works only on the person's own Windows PC or Mac: do its step 0 first and follow it.
 
 1. Find the moment with `CLI moment` or `CLI words`. The graphic starts there.
 2. Choose the template that fits what is said:

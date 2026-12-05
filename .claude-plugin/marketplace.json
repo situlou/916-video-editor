@@ -6,8 +6,8 @@
     {
       "name": "916-video-editor",
       "source": "./plugins/916-video-editor",
-      "description": "Edit TikTok, Reels, and Shorts videos by just asking Claude: captions, silence cuts, zooms, infographics, cutout effects, and one-step styles in your brand colors. Windows only. Use it in Claude Code or the Code tab of Claude Desktop, on your own PC.",
-      "version": "0.2.1",
+      "description": "Edit TikTok, Reels, and Shorts videos by just asking Claude: captions, silence cuts, zooms, infographics, cutout effects, and one-step styles in your brand colors. Windows, or a Mac with an Apple chip. Use it in Claude Code or the Code tab of Claude Desktop, on your own computer.",
+      "version": "0.3.0",
       "author": { "name": "situlou" },
       "license": "MIT",
       "keywords": ["video-editor", "vertical-video", "tiktok", "instagram-reels", "youtube-shorts", "captions"]

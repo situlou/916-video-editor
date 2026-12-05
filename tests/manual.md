@@ -47,3 +47,15 @@ Silence cut in all four styles; slow motion back in mystery; quick central zooms
 ## Price tag fix (author's test)
 
 The author saw the price leave the tag. Text width was estimated as for a normal font, but the price uses a heavy font and grows 8% when it lands. The tag now uses heavy-font widths, grows up to the screen width, and shrinks the price only past that. A drawn test checks that no pixel leaves the card for prices from `$99` to `$10.000.000,00`. Drawing it also showed that long prices never stopped rolling on their last digits; fixed.
+
+## Mac check (0.3.0, still to do on a real Mac)
+
+On an Apple-chip Mac with macOS 14 or later, in Claude Code or the Code tab of Claude Desktop:
+
+| Trial | What to confirm | Status |
+|---|---|---|
+| Setup | `bash setup.sh` prints `MISSING ...` until Node, FFmpeg, Python 3.12 or 3.13, and Edge or Chrome are there; then `NEEDS_SETUP`; `--install` prints `READY` | To do |
+| Tests | `VIDEO916_TEST_PYTHON=~/.916-video/venv/bin/python3 npm test` passes, with the drawing tests not skipped | To do |
+| Captions | `/916-captions-karaoke` on a short clip: words, Arial or the brand font, and the brand color look like on Windows | To do |
+| Drawing and cutout | `/916-style-infographic` and `/916-background` on the same clip: drawings and cutout appear | To do |
+| Cloud | In Claude Desktop Chat or Cowork, a command stops at once and says to use the Code tab | To do |

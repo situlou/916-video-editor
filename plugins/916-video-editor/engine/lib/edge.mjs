@@ -1,4 +1,4 @@
-// Turns SVG frames into transparent PNG files with Edge, 30 frames per call.
+// Turns SVG frames into transparent PNG files with Edge (or Chrome on a Mac), 30 frames per call.
 // Edge runs without a window and without network, with a throwaway profile.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -9,7 +9,7 @@ import { fail } from './errors.mjs';
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function openEdge({ fontCss = '' } = {}) {
-  const exe = edgePath() ?? fail('PROGRAM_MISSING', 'Microsoft Edge was not found.');
+  const exe = edgePath() ?? fail('PROGRAM_MISSING', process.platform === 'darwin' ? 'Microsoft Edge or Google Chrome was not found.' : 'Microsoft Edge was not found.');
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), '916-edge-'));
   const child = spawn(exe, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check',
     '--disable-extensions', '--disable-background-networking', '--disable-sync', '--mute-audio', '--host-resolver-rules=MAP * ~NOTFOUND', 'about:blank'], { stdio: 'ignore', windowsHide: true });

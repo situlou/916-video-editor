@@ -132,7 +132,7 @@ The references solve only part of this. `efectos-converzzo` has many effects but
 | What | Where |
 |---|---|
 | Commands and engine | The Claude Code plugin `916-video-editor`, installed from the marketplace in this repository |
-| Python parts and models | `~/.916-video/venv/`, `~/.916-video/models/`, made by `setup.ps1` |
+| Python parts and models | `~/.916-video/venv/`, `~/.916-video/models/`, made by `setup.ps1` on Windows or `setup.sh` on a Mac. The speech model is in the shared Hugging Face folder (`~/.cache/huggingface/`) |
 | Brand, consent, "always" rules | `~/.916-video/profile/` |
 | One edit | `916-projects/<name>/`, next to the first video |
 
@@ -243,6 +243,7 @@ A style changes rhythm, picture, and sound. The brand sets text and graphic colo
 *   **Speech to text:** faster-whisper gives a time for each word. Version 1.2.1 and the `small` and `medium` models are on the author's computer. Spanish accuracy is untested.
 *   **Person cutout:** MediaPipe Selfie Segmenter (Apache 2.0). It is not installed. If the 3-second test fails, the author decides again.
 *   **First system:** Windows with Edge. Other systems come later.
+*   **Mac (since 0.3.0):** Macs with an Apple chip and macOS 14 or later, because MediaPipe 0.10.35 has Mac wheels only for Apple chips and onnxruntime (used by faster-whisper) only for macOS 14 or later. Python is 3.12 or 3.13. Edge or Google Chrome draws SVG; both are Chromium and take the same commands. `setup.sh` and `uninstall.sh` are the Mac twins of the `.ps1` scripts and print the same lines, so `GUIDE.md` handles both alike. Linux is still not supported: Claude Desktop Chat and Cowork run in Linux sandboxes, and the commands must keep stopping there. Not yet tried on a real Mac.
 
 ## Alternatives Considered
 
@@ -382,6 +383,7 @@ All files are new unless marked Modify. Paths start at the project root.
 | `./.gitignore` | Leaves out videos, cache, models, and Python environments |
 | `./setup.ps1` | Checks FFmpeg, Node, Edge, and Python; reports what is missing; with the person's OK, installs the Python parts and the MediaPipe models (hash checked). Never touches the profile |
 | `./uninstall.ps1` | Removes the Python parts and models, and copies left by the old installer. Keeps profile and projects unless the person asks |
+| `./setup.sh`, `./uninstall.sh` | The same as the two `.ps1` scripts, on a Mac. `setup.sh` also reports `mac` as missing on an Intel Mac or a macOS older than 14 |
 
 Since version 0.2.0, the files in this list from `./NOTICE.md` on, and the `./engine/` and `./skills/` files below, are inside `./plugins/916-video-editor/`. `./tests/`, `./docs/`, and `./package.json` stay at the top of the repository and are not part of the plugin.
 
@@ -504,7 +506,7 @@ Each file tells Claude when to use one command, which questions are allowed, and
 *   **Build:** none; Node runs the files directly.
 *   **Automatic tests:** `node --test tests/`, using samples created by the test files.
 *   **Coverage:** every file in `engine/lib/` and every effect has at least one passing and one failing test.
-*   **Full check:** install on a Windows account without the project, run all five user journeys, update, and confirm brand and project files are unchanged.
+*   **Full check:** install on a Windows account, and on an Apple-chip Mac, without the project, run all five user journeys, update, and confirm brand and project files are unchanged.
 *   **Visual check:** the author watches one preview and final video for every effect and style.
 
 --------------------------------------------------------------------------------
