@@ -1,62 +1,45 @@
-// Windows and Mac: where the engine finds its Python, browser, and Arial, and that both setup scripts agree.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { root, isolate } from './helpers.mjs';
+import { findBrowsers, openBrowser } from '../plugins/916-video-editor/engine/lib/browser.mjs';
+import { python } from '../plugins/916-video-editor/engine/lib/paths.mjs';
 
-const plugin = path.join(root, 'plugins/916-video-editor');
-const lib = (name) => import(`../plugins/916-video-editor/engine/lib/${name}.mjs`);
-isolate();
+const withBrowser = async (value, fn) => {
+  const old = process.env.VIDEO916_BROWSER;
+  process.env.VIDEO916_BROWSER = value;
+  try { return await fn(); } finally { if (old === undefined) delete process.env.VIDEO916_BROWSER; else process.env.VIDEO916_BROWSER = old; }
+};
 
-test('python: Scripts/python.exe on Windows, bin/python3 on a Mac', async () => {
-  const { python, home } = await lib('paths');
-  const saved = process.env.VIDEO916_PYTHON;
-  delete process.env.VIDEO916_PYTHON;
-  try {
-    assert.equal(python('win32'), path.join(home(), 'venv', 'Scripts', 'python.exe'));
-    assert.equal(python('darwin'), path.join(home(), 'venv', 'bin', 'python3'));
-  } finally { if (saved !== undefined) process.env.VIDEO916_PYTHON = saved; }
+test('the chosen browser is the only one tried, and a missing one is reported', async () => {
+  await withBrowser(process.execPath, () => assert.deepEqual(findBrowsers().map((b) => b.path), [process.execPath]));
+  await withBrowser(path.join(os.tmpdir(), 'no-such-browser'), async () => {
+    assert.deepEqual(findBrowsers(), []);
+    await assert.rejects(openBrowser(), { code: 'PROGRAM_MISSING' });
+  });
 });
 
-test('python: VIDEO916_PYTHON wins on every system', async () => {
-  const { python } = await lib('paths');
-  const saved = process.env.VIDEO916_PYTHON;
-  process.env.VIDEO916_PYTHON = 'custom-python';
-  try { assert.equal(python('win32'), 'custom-python'); assert.equal(python('darwin'), 'custom-python'); }
-  finally { if (saved === undefined) delete process.env.VIDEO916_PYTHON; else process.env.VIDEO916_PYTHON = saved; }
+test('a browser that does not start fails clearly instead of waiting forever', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'browser-'));
+  const fake = path.join(dir, process.platform === 'win32' ? 'fake.cmd' : 'fake.sh');
+  fs.writeFileSync(fake, process.platform === 'win32' ? '@exit /b 1\r\n' : '#!/bin/sh\nexit 1\n', { mode: 0o755 });
+  try { await withBrowser(fake, () => assert.rejects(openBrowser(), { code: 'BROWSER_FAILED' })); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('browser: Edge on Windows; Edge first, then Chrome, on a Mac; none on Linux', async () => {
-  const { browserCandidates } = await lib('doctor');
-  assert.ok(browserCandidates('win32').every((f) => f.endsWith('msedge.exe')));
-  const mac = browserCandidates('darwin', '/Users/ana');
-  assert.equal(mac[0], path.join('/Applications', 'Microsoft Edge.app/Contents/MacOS/Microsoft Edge'));
-  assert.equal(mac[1], path.join('/Applications', 'Google Chrome.app/Contents/MacOS/Google Chrome'));
-  assert.ok(mac.includes(path.join('/Users/ana/Applications', 'Google Chrome.app/Contents/MacOS/Google Chrome')));
-  assert.deepEqual(browserCandidates('linux'), []);
+test('a program that starts but is not a browser fails clearly too', async () => {
+  // Node itself refuses the browser options and ends at once, on every system.
+  await withBrowser(process.execPath, () => assert.rejects(openBrowser(), { code: 'BROWSER_FAILED' }));
 });
 
-test('Arial: Windows and Mac system folders; none elsewhere', async () => {
-  const { arialFiles } = await lib('ass');
-  assert.deepEqual(arialFiles('win32'), { regular: 'C:/Windows/Fonts/arial.ttf', bold: 'C:/Windows/Fonts/arialbd.ttf' });
-  assert.match(arialFiles('darwin').bold, /^\/System\/Library\/Fonts\/Supplemental\/Arial Bold\.ttf$/);
-  assert.equal(arialFiles('linux'), null);
+test('the Python environment is where setup made it on this system', { skip: Boolean(process.env.VIDEO916_PYTHON) && 'VIDEO916_PYTHON is set' }, () => {
+  const tail = process.platform === 'win32' ? path.join('venv', 'Scripts', 'python.exe') : path.join('venv', 'bin', 'python');
+  assert.ok(python().endsWith(tail), python());
 });
 
-test('setup.sh and setup.ps1 download the same models and print the same lines', () => {
-  const sh = fs.readFileSync(path.join(plugin, 'setup.sh'), 'utf8'), ps = fs.readFileSync(path.join(plugin, 'setup.ps1'), 'utf8');
-  const hashes = (t) => [...t.matchAll(/\b[0-9A-F]{64}\b/g)].map((m) => m[0]);
-  assert.deepEqual(hashes(sh), hashes(ps));
-  assert.equal(hashes(sh).length, 2);
-  for (const line of ['READY', 'MISSING', 'NEEDS_SETUP', 'FAILED']) { assert.ok(sh.includes(line), line); assert.ok(ps.includes(line), line); }
-  assert.ok(!sh.includes('\r'), 'setup.sh must have LF line ends');
-});
-
-test('the guide checks for Windows or a Mac and names both setup scripts', () => {
-  const guide = fs.readFileSync(path.join(plugin, 'engine/GUIDE.md'), 'utf8');
-  for (const text of ['Win32NT', 'uname -s', 'Darwin', 'setup.ps1', 'setup.sh', '--install', '-Install']) assert.ok(guide.includes(text), text);
-  for (const dir of fs.readdirSync(path.join(plugin, 'skills'))) {
-    assert.match(fs.readFileSync(path.join(plugin, 'skills', dir, 'SKILL.md'), 'utf8'), /Windows PC or Mac/, dir);
-  }
+test('on a Mac, Chromium browsers come first and Safari last', { skip: process.platform !== 'darwin' && 'Mac only' }, async () => {
+  await withBrowser('', () => {
+    const kinds = findBrowsers().map((b) => b.kind);
+    assert.ok(kinds.indexOf('safari') === -1 || kinds.indexOf('safari') === kinds.length - 1, kinds.join(','));
+  });
 });

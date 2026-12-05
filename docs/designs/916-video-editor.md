@@ -117,14 +117,14 @@ The references solve only part of this. `efectos-converzzo` has many effects but
       ┌───────────────┬───────────────┬────┴──────────┬───────────────┐
       v               v               v               v               v
   Base video      SVG layers       Captions       Person cutout      Sound
-  (FFmpeg)        (Edge)           (FFmpeg)       (MediaPipe)        (FFmpeg)
+  (FFmpeg)      (browser)          (FFmpeg)       (MediaPipe)        (FFmpeg)
       └───────────────┴───────────────┴────┬──────────┴───────────────┘
                                            v
                                   preview or final MP4
 ```
 
 *   **Commands:** one personal skill per command, so names stay `/916-...`. A packaged plugin would add its own name before each command.
-*   **Engine:** Node scripts with no npm packages run the work. Python runs only faster-whisper and MediaPipe. FFmpeg cuts, joins, and exports. Edge draws SVG.
+*   **Engine:** Node scripts with no npm packages run the work. Python runs only faster-whisper and MediaPipe. FFmpeg cuts, joins, and exports. A browser draws SVG: Edge on Windows; on a Mac, Edge, Chrome, Brave, or Chromium, with Safari last.
 *   **Styles:** a style is a data file that lists effects and options. It has no drawing code.
 
 ### Where things are saved
@@ -132,7 +132,7 @@ The references solve only part of this. `efectos-converzzo` has many effects but
 | What | Where |
 |---|---|
 | Commands and engine | The Claude Code plugin `916-video-editor`, installed from the marketplace in this repository |
-| Python parts and models | `~/.916-video/venv/`, `~/.916-video/models/`, made by `setup.ps1` on Windows or `setup.sh` on a Mac. The speech model is in the shared Hugging Face folder (`~/.cache/huggingface/`) |
+| Python parts and models | `~/.916-video/venv/`, `~/.916-video/models/`, made by `setup.ps1` (Windows) or `setup.sh` (Mac) |
 | Brand, consent, "always" rules | `~/.916-video/profile/` |
 | One edit | `916-projects/<name>/`, next to the first video |
 
@@ -179,9 +179,9 @@ Each part is saved under a hash of its inputs and effect version. A change rende
 
 ### Drawing
 
-SVG is drawn on a canvas inside Edge and saved as transparent PNG. In a small test, 60 frames took 0.4 to 0.6 seconds; screenshots of the same frames took 2.6 to 122 seconds. Neither time includes writing files or joining them to a video.
+SVG is drawn on a canvas inside the browser and saved as transparent PNG. In a small test, 60 frames took 0.4 to 0.6 seconds; screenshots of the same frames took 2.6 to 122 seconds. Neither time includes writing files or joining them to a video.
 
-Claude writes SVG only for `/916-object`. Infographics use fixed templates with data. A check allows only drawing tags and rejects scripts, links, and outside files. Edge runs without internet access. The transcript is treated as data, never as instructions.
+Claude writes SVG only for `/916-object`. Infographics use fixed templates with data. A check allows only drawing tags and rejects scripts, links, and outside files. Chromium browsers run without internet access. Safari, the last choice on a Mac, cannot block the network, but it only opens a blank page and draws SVG that passed the check. The transcript is treated as data, never as instructions.
 
 ### Effects
 
@@ -242,8 +242,7 @@ A style changes rhythm, picture, and sound. The brand sets text and graphic colo
 
 *   **Speech to text:** faster-whisper gives a time for each word. Version 1.2.1 and the `small` and `medium` models are on the author's computer. Spanish accuracy is untested.
 *   **Person cutout:** MediaPipe Selfie Segmenter (Apache 2.0). It is not installed. If the 3-second test fails, the author decides again.
-*   **First system:** Windows with Edge. Other systems come later.
-*   **Mac (since 0.3.0):** Macs with an Apple chip and macOS 14 or later, because MediaPipe 0.10.35 has Mac wheels only for Apple chips and onnxruntime (used by faster-whisper) only for macOS 14 or later. Python is 3.12 or 3.13. Edge or Google Chrome draws SVG; both are Chromium and take the same commands. `setup.sh` and `uninstall.sh` are the Mac twins of the `.ps1` scripts and print the same lines, so `GUIDE.md` handles both alike. Linux is still not supported: Claude Desktop Chat and Cowork run in Linux sandboxes, and the commands must keep stopping there. Not yet tried on a real Mac.
+*   **First system:** Windows with Edge. Since 0.3.0, macOS too: Chromium browsers first (they run without a window and without network, with the same code as Edge), and Safari through `safaridriver` only when none is installed, because it shows a window and needs a setting turned on once. On a Mac, FFmpeg comes from Homebrew's `ffmpeg-full`, because the plain formula has no libass for captions. Only Macs with an Apple chip: MediaPipe 0.10.35 has no Intel Mac wheel, so `setup.sh` reports `mac` as missing on an Intel Mac instead of failing during the install.
 
 ## Alternatives Considered
 
@@ -335,7 +334,7 @@ When the author chose without stating a reason, the entry gives the trade-off th
 
 ## Non-Functional Requirements
 
-*   **Security:** SVG and transcript text are untrusted. Edge runs with a temporary profile, a page policy that blocks network use, and no remote address except its local control port.
+*   **Security:** SVG and transcript text are untrusted. Chromium browsers run with a temporary profile, a page policy that blocks network use, and no remote address except its local control port.
 *   **Privacy:** no engine script uploads files. Only text and frames Claude opens leave the computer.
 *   **Recovery:** files are written under a temporary name, then renamed. A failed render keeps the last good preview and final video.
 *   **Space:** the cache may be deleted at any time. Keep the last 3 previews and every final video. Final names never repeat: `final-001.mp4`, `final-002.mp4`.
@@ -381,9 +380,8 @@ All files are new unless marked Modify. Paths start at the project root.
 | `./package.json` | Node 22 or later, test command, no packages |
 | `./requirements.txt` | Fixed versions of faster-whisper and MediaPipe. The Phase 0 trial sets them and the Python version |
 | `./.gitignore` | Leaves out videos, cache, models, and Python environments |
-| `./setup.ps1` | Checks FFmpeg, Node, Edge, and Python; reports what is missing; with the person's OK, installs the Python parts and the MediaPipe models (hash checked). Never touches the profile |
-| `./uninstall.ps1` | Removes the Python parts and models, and copies left by the old installer. Keeps profile and projects unless the person asks |
-| `./setup.sh`, `./uninstall.sh` | The same as the two `.ps1` scripts, on a Mac. `setup.sh` also reports `mac` as missing on an Intel Mac or a macOS older than 14 |
+| `./setup.ps1`, `./setup.sh` | Windows and Mac. Checks FFmpeg, Node, a browser, and Python; reports what is missing; with the person's OK, installs the Python parts and the MediaPipe models (hash checked). Never touches the profile |
+| `./uninstall.ps1`, `./uninstall.sh` | Windows and Mac. Removes the Python parts and models, and copies left by the old installer. Keeps profile and projects unless the person asks |
 
 Since version 0.2.0, the files in this list from `./NOTICE.md` on, and the `./engine/` and `./skills/` files below, are inside `./plugins/916-video-editor/`. `./tests/`, `./docs/`, and `./package.json` stay at the top of the repository and are not part of the plugin.
 
@@ -409,7 +407,7 @@ Since version 0.2.0, the files in this list from `./NOTICE.md` on, and the `./en
 | `./engine/lib/sources.mjs` | Reads video data; prepares 30 fps, 1080×1920, normal color, and crop |
 | `./engine/lib/transcript.mjs` | Calls the Python transcript script, caches it, and returns a requested part |
 | `./engine/lib/silence.mjs` | Keeps gaps that are both between words and quiet; leaves 0.12 s on each side |
-| `./engine/lib/edge.mjs` | Starts Edge, draws canvas frames, and writes PNG files in groups of 30 |
+| `./engine/lib/browser.mjs` | Finds a browser (Edge on Windows; Edge, Chrome, Brave, Chromium, then Safari on a Mac), starts it, draws canvas frames, and writes PNG files in groups of 30. A browser that does not start gives way to the next one |
 | `./engine/lib/svg-check.mjs` | Allows known drawing tags and attributes; rejects all others |
 | `./engine/lib/matte.mjs` | Calls the Python cutout script for one range |
 | `./engine/lib/person.mjs` | Shared by color pop and background: checks for a person, cuts the person from one range |
@@ -425,7 +423,7 @@ Since version 0.2.0, the files in this list from `./NOTICE.md` on, and the `./en
 | `./engine/lib/hands.mjs` | Calls the hand script, caches it, and smooths the path |
 | `./engine/lib/recolor.mjs` | Changes object colors to brand colors; keeps white shines and black shadows |
 | `./engine/python/matte.py` | Writes one transparent person image per frame; reports frames with no person |
-| `./engine/lib/draw.mjs` | Builds the SVG for one time; same input always gives the same frame. Edge opens a blank page without network and only turns SVG into PNG |
+| `./engine/lib/draw.mjs` | Builds the SVG for one time; same input always gives the same frame. The browser opens a blank page and only turns SVG into PNG |
 | `./engine/GUIDE.md` | Shared steps for Claude: check setup, privacy notice, ask, add step, preview, review frames, answer, export |
 
 #### 3. Effects
@@ -506,7 +504,7 @@ Each file tells Claude when to use one command, which questions are allowed, and
 *   **Build:** none; Node runs the files directly.
 *   **Automatic tests:** `node --test tests/`, using samples created by the test files.
 *   **Coverage:** every file in `engine/lib/` and every effect has at least one passing and one failing test.
-*   **Full check:** install on a Windows account, and on an Apple-chip Mac, without the project, run all five user journeys, update, and confirm brand and project files are unchanged.
+*   **Full check:** install on a Windows account without the project, run all five user journeys, update, and confirm brand and project files are unchanged.
 *   **Visual check:** the author watches one preview and final video for every effect and style.
 
 --------------------------------------------------------------------------------

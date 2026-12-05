@@ -1,10 +1,11 @@
 // Starts programs with a list of arguments. Text from the person never becomes a shell command.
 import { spawn } from 'node:child_process';
 import { UserError } from './errors.mjs';
+import { programEnv } from './paths.mjs';
 
 export function run(program, args, { timeout = 1_800_000, allowFail = false, cwd } = {}) {
   return new Promise((ok, bad) => {
-    const child = spawn(program, args, { cwd, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+    const child = spawn(program, args, { cwd, env: programEnv(), windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
     let out = '', err = '', late = false;
     const timer = setTimeout(() => { late = true; child.kill(); }, timeout);
     const reject = (code, message) => bad(new UserError(code, message, { log: err.slice(-2000) }));

@@ -2,11 +2,11 @@
 
 Claude Code commands that edit vertical 9:16 videos (TikTok, Reels, Shorts) for people who do not know how to edit. The person talks to Claude in plain words, for example "cut the pauses and add captions in my brand colors", and Claude runs the `/916-*` commands on their computer.
 
-- Everything runs locally on Windows or a Mac: no editing or upload service.
+- Everything runs locally on Windows or macOS: no editing or upload service.
 - The original video is never changed. Each edit is saved as a list of steps, so it can be undone or changed later.
 - Colors, font, and logo come from the person's brand, saved once with `/916-brand`.
 
-Status: version 0.2.0, a Claude Code plugin. All effects and styles work and pass the tests; they still need a full check inside Claude.
+Status: version 0.3.0, a Claude Code plugin. All effects and styles work and pass the tests; they still need a full check inside Claude.
 
 Design: [docs/designs/916-video-editor.md](docs/designs/916-video-editor.md).
 
@@ -83,7 +83,7 @@ A new version reaches people through the marketplace when they update the plugin
 
 | Version | Date | Changes |
 |---|---|---|
-| 0.3.0 | 2026-12-04 | Macs with an Apple chip (M1 or later) and macOS 14 or later: `setup.sh` and `uninstall.sh` do what the `.ps1` scripts do, the engine finds its Python, Arial, and Edge or Google Chrome there, and the commands accept a Mac in step 0. Not yet tried on a real Mac |
+| 0.3.0 | 2026-12-04 | Works on macOS too. `setup.sh` and `uninstall.sh` do on a Mac what `setup.ps1` and `uninstall.ps1` do on Windows. Graphics are drawn with Edge, Chrome, Brave, or Chromium; a browser that does not start gives way to the next one, and Safari is the last choice. On a Mac, FFmpeg comes from Homebrew's `ffmpeg-full`, which can draw captions |
 | 0.2.1 | 2026-12-04 | The commands stop at once outside the person's Windows PC (for example in Claude Desktop Chat or Cowork, which run in the cloud) and say where to open them, instead of rebuilding the editor in the cloud |
 | 0.2.0 | 2026-12-04 | Now a Claude Code plugin with its own marketplace. `setup.ps1` prepares the Python parts and models the first time, with the person's OK; `install.ps1` is gone. The price tag grows to fit long prices and the price never leaves it; long prices finish rolling on their real digits. The logo can go in 9 spots, any point, or full screen, with a size |
 | 0.1.0 | 2026-12-04 | First version. 16 effects and 5 styles. Clean, sales, mystery, and vintage styles at version 2: silence cut in all; sales with central zooms, behind-letter, objects, and price tags; mystery with color pop, mystery sound, and slow motion; vintage with collage halftone. Automatic cache cleaning, a `clean` command, and lighter final videos |
@@ -94,12 +94,12 @@ When you change the version, add a line here.
 
 ### What you need
 
-- Windows 10 or 11, or a Mac with an Apple chip (M1 or later) and macOS 14 or later. On a Mac the Python parts (MediaPipe) do not exist for Intel chips
+- Windows 10 or 11, or macOS on a Mac with an Apple chip (M1 or later). Intel Macs cannot run it: MediaPipe has no version for them
 - [Claude Code](https://claude.com/claude-code)
 - Node 22 or later
-- FFmpeg (with `ffprobe`) on the `PATH`
-- Microsoft Edge (comes with Windows). On a Mac, Edge or Google Chrome
-- Python 3.13 (tested on Windows). On a Mac, Python 3.12 or 3.13; the one that comes with macOS is too old
+- FFmpeg (with `ffprobe`) built with libass, which draws the captions. On Windows, on the `PATH`. On a Mac, use Homebrew's `ffmpeg-full` (`brew install ffmpeg-full`); the plain `ffmpeg` formula has no libass. The editor finds `ffmpeg-full` even though Homebrew keeps it off the `PATH`
+- A browser to draw graphics: Microsoft Edge on Windows (it comes with Windows). On a Mac: Edge, Google Chrome, Brave, or Chromium, used without a window. With none of them, Safari is used: it opens a window while drawing and needs Safari → Settings → Advanced → "Show features for web developers", then Developer → "Allow remote automation", turned on once
+- Python 3.10 or later (3.13 tested on Windows, 3.12 on a Mac)
 
 Check them in PowerShell on Windows:
 
@@ -107,10 +107,10 @@ Check them in PowerShell on Windows:
 node --version; ffmpeg -version; python --version
 ```
 
-Or in Terminal on a Mac (Homebrew installs what is missing: `brew install node ffmpeg python@3.13`):
+Or in Terminal on a Mac (Claude can install what is missing with Homebrew, with your OK):
 
 ```bash
-node --version; ffmpeg -version; python3.13 --version
+node --version; ffmpeg -version; python3 --version
 ```
 
 ### Install
@@ -128,11 +128,11 @@ On older versions of Claude Code, use two steps:
 /plugin install 916-video-editor@916-video-editor
 ```
 
-In Claude Desktop: Customize → Plugins → Add marketplace → `situlou/916-video-editor` → Add. **Use it in the Code tab, on a folder of your computer.** Chat and Cowork run in the cloud, where the editor cannot reach your computer's FFmpeg, Edge, and Python; the commands say so and stop.
+In Claude Desktop: Customize → Plugins → Add marketplace → `situlou/916-video-editor` → Add. **Use it in the Code tab, on a folder of your computer.** Chat and Cowork run in the cloud, where the editor cannot reach your computer's FFmpeg, browser, and Python; the commands say so and stop.
 
 Then open Claude Code in the folder with your video and type, for example, `/916-brand`, then `/916-style-clean`.
 
-**The first time** a command runs, Claude checks the computer with `setup.ps1` on Windows or `setup.sh` on a Mac. If programs are missing, it says which and offers to install them. Then, with your OK, it downloads about 600 MB of Python parts and the MediaPipe models into `~/.916-video` (a few minutes, once). The speech model (about 1.5 GB) follows the first time captions are made. The brand in `~/.916-video/profile` is never touched by an update.
+**The first time** a command runs, Claude checks the computer with `setup.ps1` (Windows) or `setup.sh` (Mac). If programs are missing, it says which and offers to install them. Then, with your OK, it downloads about 600 MB of Python parts and the MediaPipe models into `~/.916-video` (a few minutes, once). The speech model (about 1.5 GB) follows the first time captions are made. The brand in `~/.916-video/profile` is never touched by an update.
 
 ### Update
 
@@ -148,7 +148,7 @@ If the Python parts change in a new version, the next command prepares them agai
 /plugin uninstall 916-video-editor
 ```
 
-To also free the space used by the Python parts and models, run `uninstall.ps1` from the plugin folder (`bash uninstall.sh` on a Mac). Add `-RemoveBrand` (`--remove-brand` on a Mac) to erase the brand too. Video projects are never removed.
+To also free the space used by the Python parts and models, run `uninstall.ps1` (Windows) or `bash uninstall.sh` (Mac) from the plugin folder. Add `-RemoveBrand` (Windows) or `--remove-brand` (Mac) to erase the brand too. Video projects are never removed.
 
 ### Try a local copy (developers)
 
@@ -164,8 +164,7 @@ To also free the space used by the Python parts and models, run `uninstall.ps1` 
 | `.claude-plugin/marketplace.json` | The marketplace: lists the plugin |
 | `plugins/916-video-editor/` | **The plugin**: everything people install. Nothing for testing goes here |
 | `…/.claude-plugin/plugin.json` | Plugin name, version, description, license, keywords |
-| `…/setup.ps1`, `…/uninstall.ps1` | First-time preparation, and removal of the Python parts and models, on Windows |
-| `…/setup.sh`, `…/uninstall.sh` | The same on a Mac; they print the same lines |
+| `…/setup.ps1`, `…/uninstall.ps1` | First-time preparation, and removal of the Python parts and models |
 | `…/skills/916-*/SKILL.md` | One file per command: what Claude does for it |
 | `…/engine/cli.mjs` | Entry point. Every call prints one JSON object: `{ ok, code, message, data }` |
 | `…/engine/GUIDE.md` | Shared steps every command follows |
@@ -204,7 +203,7 @@ git push -u origin feature/my-effect
 
 ### Rules
 
-- **No npm packages.** Only Node 22+, FFmpeg, Edge, and the Python packages in `requirements.txt`.
+- **No npm packages.** Only Node 22+, FFmpeg, a browser already on the computer, and the Python packages in `requirements.txt`.
 - **Never change a source video**, and never write to the profile folder during an update.
 - **Run `npm test`** before opening a pull request. All tests must pass.
 - **No test material in the repository**: no videos, no `916-projects/`, no `samples/`, no `prueba_*` files. `.gitignore` already excludes them. Test code in `tests/` is welcome.
@@ -221,7 +220,7 @@ Cutout and hand tests run only when these are set:
 
 | Variable | Value |
 |---|---|
-| `VIDEO916_TEST_PYTHON` | Path to the Python made by `setup.ps1` (`~/.916-video/venv/Scripts/python.exe`) or `setup.sh` (`~/.916-video/venv/bin/python3`) |
+| `VIDEO916_TEST_PYTHON` | Path to the Python made by `setup.ps1` (`~/.916-video/venv/Scripts/python.exe`) or `setup.sh` (`~/.916-video/venv/bin/python`) |
 | `VIDEO916_TEST_MODELS` | Folder with `selfie_segmenter.tflite` and `hand_landmarker.task` |
 | `VIDEO916_TEST_PERSON` | A video of a person, for a full check |
 

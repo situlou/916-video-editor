@@ -1,5 +1,5 @@
 #!/bin/bash
-# Removes what setup.sh installed on a Mac (Python parts and models). The Mac twin of uninstall.ps1.
+# Removes what setup.sh installed on a Mac (Python parts and models). The Windows version is uninstall.ps1.
 # Remove the plugin itself with /plugin uninstall. The brand stays unless --remove-brand is used. Video projects always stay.
 set -eu
 remove_brand=0

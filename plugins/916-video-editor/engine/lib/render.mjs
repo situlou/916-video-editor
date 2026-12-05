@@ -6,7 +6,7 @@ import { load } from './effects.mjs';
 import { soundFile } from './sounds.mjs';
 import { transcript } from './transcript.mjs';
 import { getBrand } from './brand.mjs';
-import { openEdge } from './edge.mjs';
+import { openBrowser } from './browser.mjs';
 import { hashText } from './files.mjs';
 import fs from 'node:fs';
 
@@ -121,15 +121,15 @@ async function drawFrames(outs, ctx) {
     const kind = ctx.brand.font.toLowerCase().endsWith('.otf') ? 'opentype' : 'truetype';
     fontCss = `@font-face{font-family:Brand;src:url(data:font/${kind};base64,${fs.readFileSync(ctx.brand.font).toString('base64')}) format('${kind}')}`;
   }
-  const edge = await openEdge({ fontCss });
+  const browser = await openBrowser({ fontCss });
   try {
     for (const { o, dir } of todo) {
       fs.rmSync(dir, { recursive: true, force: true });
-      await edge.draw(o.framesToDraw, dir);
+      await browser.draw(o.framesToDraw, dir);
       fs.writeFileSync(path.join(dir, 'done'), '');
       delete o.framesToDraw;
     }
-  } finally { await edge.close(); }
+  } finally { await browser.close(); }
 }
 
 // All zooms share one scale and crop; the active zoom sets the amount and center.
