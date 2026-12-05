@@ -47,3 +47,7 @@ Silence cut in all four styles; slow motion back in mystery; quick central zooms
 ## Price tag fix (author's test)
 
 The author saw the price leave the tag. Text width was estimated as for a normal font, but the price uses a heavy font and grows 8% when it lands. The tag now uses heavy-font widths, grows up to the screen width, and shrinks the price only past that. A drawn test checks that no pixel leaves the card for prices from `$99` to `$10.000.000,00`. Drawing it also showed that long prices never stopped rolling on their last digits; fixed.
+
+## macOS check (2026-12-04, author's Mac, Apple Silicon)
+
+Homebrew's plain `ffmpeg` has no libass, so every caption render failed; `ffmpeg-full` has it, and the engine and `setup.sh` now look for it even though Homebrew keeps it off the `PATH`. Edge for Mac draws the same as on Windows. The installed Google Chrome 117 (an Intel build under Rosetta) crashed at start on this macOS, which is why a browser that does not start now gives way to the next one. Safari without "Allow remote automation" stops with `SAFARI_AUTOMATION_OFF` and a clear message. `setup.sh --install` took 43 s with Python 3.12. Person cutout tests pass. faster-whisper `tiny` transcribed a Spanish `say` voice with "Óptica Grunning" spelled right.

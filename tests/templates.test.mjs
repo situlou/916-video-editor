@@ -55,13 +55,13 @@ test('price tag: prices kept as written, discount worked out, nothing invented',
   assert.ok(checkSvg(frames[60].replace(/<style id="font"><\/style>/, '').replace(/<text[\s\S]*?<\/text>/g, '')));
 });
 
-test('price tag: long prices stay inside the card when drawn', { skip: !(await import('../plugins/916-video-editor/engine/lib/doctor.mjs')).edgePath() && 'needs Edge' }, async () => {
+test('price tag: long prices stay inside the card when drawn', { skip: !(await import('../plugins/916-video-editor/engine/lib/browser.mjs')).findBrowser() && 'needs a browser' }, async () => {
   const price = await import('../plugins/916-video-editor/engine/effects/price-pop/v1.mjs');
-  const { openEdge } = await import('../plugins/916-video-editor/engine/lib/edge.mjs');
+  const { openBrowser } = await import('../plugins/916-video-editor/engine/lib/browser.mjs');
   const { spawnSync } = await import('node:child_process');
   const ctx = { anchor: { source: 's1', start: 1, end: 2 }, project: { sources: [{ id: 's1', duration: 10 }] } };
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'price-'));
-  const edge = await openEdge({ fontCss: '' });
+  const browser = await openBrowser({ fontCss: '' });
   try {
     for (const [k, now] of ['$99', '$1.250.000', 'S/ 12.999,90', '€ 1.299,99', '$10.000.000,00'].entries()) {
       const o = price.validate({ product: 'Lentes recetados', now }, ctx);
@@ -73,11 +73,11 @@ test('price tag: long prices stay inside the card when drawn', { skip: !(await i
       assert.ok(frames[45].includes(`>${now}<`), `${now} has stopped rolling`);
       const frame = frames[60];
       const out = path.join(dir, String(k));
-      await edge.draw([frame], out);
+      await browser.draw([frame], out);
       // Any visible pixel to the right of the card means the price left it (12 px allow for the slight tilt).
       const right = 60 + cw + 12;
       const err = spawnSync('ffmpeg', ['-v', 'info', '-i', path.join(out, '0000.png'), '-vf', `alphaextract,crop=${1080 - right}:1920:${right}:0,signalstats,metadata=print:key=lavfi.signalstats.YMAX`, '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
       assert.equal(Number(err.match(/YMAX=(\d+)/)?.[1]), 0, `${now} leaves the card`);
     }
-  } finally { await edge.close(); fs.rmSync(dir, { recursive: true, force: true }); }
+  } finally { await browser.close(); fs.rmSync(dir, { recursive: true, force: true }); }
 });

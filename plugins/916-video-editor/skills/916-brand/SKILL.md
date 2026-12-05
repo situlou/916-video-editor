@@ -5,7 +5,7 @@ description: Saves or changes the brand for 9:16 videos - brand name, logo, and 
 
 # /916-brand
 
-Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory). It works only on the person's Windows PC: do its step 0 first for how to call `CLI`, and do its step 1 first.
+Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory). It works only on the person's own Windows PC or Mac: do its step 0 first for how to call `CLI`, and do its step 1 first.
 
 1. Run `CLI brand get` and show what is saved, if anything.
 2. Ask only for what is missing: brand name, logo file (PNG, JPG, or WEBP), and at least 3 colors. A TTF or OTF font is optional.

@@ -5,7 +5,7 @@ description: Joins two or more videos into one vertical 9:16 video, in an order 
 
 # /916-join
 
-Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory). It works only on the person's Windows PC: do its step 0 first and follow it.
+Read `engine/GUIDE.md` in the plugin folder (two levels above this command's base directory). It works only on the person's own Windows PC or Mac: do its step 0 first and follow it.
 
 1. List the videos with their file names and lengths. Ask the person to confirm the order. Do not guess it.
 2. For a new project, run `CLI project new "<first>" "<second>" ... --name "<name>"`. For an existing project, add videos with `CLI project add "<video>" --project "<dir>"`; new ids continue the numbering (`s2`, `s3`...).
